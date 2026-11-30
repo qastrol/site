@@ -142,16 +142,9 @@
                         name: found.name,
                         effects: parsed.effects
                     });
+                } else {
+                    tokens.push({ type: 'ignored-sfx', start, end });
                 }
-                else tokens.push({ 
-                    type: 'sfx-ai', 
-                    start, 
-                    end, 
-                    prompt: code, 
-                    resolved: code, 
-                    name: 'AI soundeffect met de prompt',
-                    effects: []
-                });
             } else if (token.endsWith(':')) {
                 const code = token.trim();
                 const found = findTts(code);
@@ -262,8 +255,6 @@
                 resultsOut.push({ type: 'tts', requested: t.requested, resolved: t.resolved, name: t.name, text: combined, supportsAudioTags: !!t.supportsAudioTags });
             } else if (t.type === 'sfx') {
                 resultsOut.push({ type: 'sfx', requested: t.requested, resolved: t.resolved, name: t.name, effects: t.effects || [] });
-            } else if (t.type === 'sfx-ai') {
-                resultsOut.push({ type: 'sfx-ai', prompt: t.prompt, resolved: t.resolved, name: t.name, effects: t.effects || [] });
             }
         }
 
@@ -403,14 +394,6 @@
                 li.textContent = text;
                 return li;
             }
-            if (it.type === 'sfx-ai') {
-                let text = `Soundeffect: ${it.name} ${it.prompt || it.resolved} speelt af`;
-                if (it.effects && it.effects.length > 0) {
-                    text += ` met ${it.effects.join(', ')}`;
-                }
-                li.textContent = text;
-                return li;
-            }
             return li;
         }
 
@@ -425,16 +408,123 @@
         return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function tryGetPasteInfo(url) {
+        let match = url.match(/^https?:\/\/(?:www\.)?pastebin\.com\/(?:raw\/)?([A-Za-z0-9]+)\/?$/i);
+        if (match) return { service: 'pastebin', id: match[1] };
+
+        match = url.match(/^https?:\/\/dpaste\.org\/([A-Za-z0-9]+)(?:\/raw)?\/?$/i);
+        if (match) return { service: 'dpaste', id: match[1] };
+
+        match = url.match(/^https?:\/\/voidpaste\.com\/(?:p|raw)\/([A-Za-z0-9]+)\/?$/i);
+        if (match) return { service: 'voidpaste', id: match[1] };
+
+        return null;
+    }
+
+    function getRawPasteUrl(paste) {
+        if (paste.service === 'pastebin') return 'https://pastebin.com/raw/' + paste.id;
+        if (paste.service === 'dpaste') return 'https://dpaste.org/' + paste.id + '/raw';
+        if (paste.service === 'voidpaste') return 'https://voidpaste.com/raw/' + paste.id;
+        return null;
+    }
+
+    async function expandPasteLink(message) {
+        if (!message || !message.trim()) return { text: message, notice: '' };
+
+        let candidate = message.trim();
+        const markdownMatch = candidate.match(/^\[(https?:\/\/[^\]\s]+)\]\((https?:\/\/[^\)\s]+)\)$/i);
+        if (markdownMatch) {
+            const visiblePaste = tryGetPasteInfo(markdownMatch[1]);
+            const targetPaste = tryGetPasteInfo(markdownMatch[2]);
+            if (!visiblePaste || !targetPaste ||
+                visiblePaste.service.toLowerCase() !== targetPaste.service.toLowerCase() ||
+                visiblePaste.id !== targetPaste.id) {
+                return { text: message, notice: '' };
+            }
+            candidate = markdownMatch[2];
+        }
+
+        const paste = tryGetPasteInfo(candidate);
+        if (!paste) return { text: message, notice: '' };
+
+        const rawUrl = getRawPasteUrl(paste);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+        try {
+            const response = await fetch(rawUrl, {
+                signal: controller.signal,
+                credentials: 'omit',
+                redirect: 'follow'
+            });
+            if (!response.ok) {
+                return {
+                    text: message,
+                    notice: `Paste ophalen mislukt (HTTP ${response.status}); de oorspronkelijke berichttekst wordt getest.`
+                };
+            }
+
+            const finalPaste = tryGetPasteInfo(response.url);
+            if (!finalPaste ||
+                finalPaste.service.toLowerCase() !== paste.service.toLowerCase() ||
+                finalPaste.id !== paste.id) {
+                return {
+                    text: message,
+                    notice: 'Paste ophalen gestopt: de URL verwees na een doorverwijzing naar een andere bestemming.'
+                };
+            }
+
+            const fetchedText = (await response.text()).trim();
+            if (!fetchedText) {
+                return {
+                    text: message,
+                    notice: 'De paste bevat geen tekst; de oorspronkelijke berichttekst wordt getest.'
+                };
+            }
+            return { text: fetchedText, notice: `Paste opgehaald via ${paste.service}.` };
+        } catch (error) {
+            const reason = error && error.name === 'AbortError'
+                ? 'de aanvraag duurde langer dan 10 seconden'
+                : 'de aanvraag werd geblokkeerd of mislukte (mogelijk door CORS)';
+            return {
+                text: message,
+                notice: `Paste ophalen mislukt: ${reason}. Plak de tekst rechtstreeks in het bericht om die toch te testen.`
+            };
+        } finally {
+            clearTimeout(timeoutId);
+        }
+    }
+
+    function trimToMaxCharacters(text, maxCharacters, sourceLabel, notices) {
+        if (!text) return text;
+        if (maxCharacters <= 0) {
+            notices.push(`[${sourceLabel}] limiet is 0 tekens; tekst ingekort tot 0.`);
+            return '';
+        }
+        if (text.length <= maxCharacters) return text;
+
+        const trimmedText = text.slice(0, maxCharacters).trimEnd();
+        notices.push(`[${sourceLabel}] tekst ingekort van ${text.length} naar ${trimmedText.length} tekens (maximaal ${maxCharacters}).`);
+        return trimmedText;
+    }
+
+    function getMaxCharacters(amountValue) {
+        const euros = Number(amountValue);
+        if (!Number.isSafeInteger(euros) || euros <= 0) return 0;
+        return 150 + (euros - 1) * 50;
+    }
+
 
     function init() {
         const btn = document.getElementById('donationTestBtn');
         const clear = document.getElementById('donationTestClear');
         const input = document.getElementById('donationTestInput');
+        const amountInput = document.getElementById('donationTestAmount');
         const out = document.getElementById('donationTestResult');
         const status = document.getElementById('donationTestStatus');
-        if (!btn || !input || !out) return;
+        if (!btn || !input || !amountInput || !out) return;
 
-        const MAX_CHARS = 150;
+        let isTesting = false;
         let charCountEl = document.getElementById('donationCharCount');
         if (!charCountEl) {
             charCountEl = document.createElement('div');
@@ -450,50 +540,68 @@
 
         function updateCharCount() {
             const len = (input.value || '').length;
-            const remaining = MAX_CHARS - len;
-            if (len > MAX_CHARS) {
-                charCountEl.textContent = `Tekst te lang: ${len} tekens (max ${MAX_CHARS})`;
+            const maxCharacters = getMaxCharacters(amountInput.value);
+            if (maxCharacters <= 0) {
+                charCountEl.textContent = 'Vul een geldig geheel donatiebedrag in om de tekenlimiet te bepalen.';
                 charCountEl.style.color = '#b33';
                 btn.disabled = true;
-                status.textContent = 'Bericht te lang.';
-            } else {
-                charCountEl.textContent = `${len} / ${MAX_CHARS} tekens`;
-                charCountEl.style.color = 'var(--muted-text-color)';
-                btn.disabled = false;
-                status.textContent = '';
+                return;
             }
+
+            if (len > maxCharacters) {
+                charCountEl.textContent = `Tekst te lang: ${len} tekens (max ${maxCharacters}); wordt bij de test ingekort.`;
+                charCountEl.style.color = '#b33';
+            } else {
+                charCountEl.textContent = `${len} / ${maxCharacters} tekens`;
+                charCountEl.style.color = 'var(--muted-text-color)';
+            }
+            btn.disabled = isTesting;
         }
 
         updateCharCount();
         input.addEventListener('input', updateCharCount);
-        btn.addEventListener('click', () => {
+        amountInput.addEventListener('input', updateCharCount);
+        btn.addEventListener('click', async () => {
+            const maxCharacters = getMaxCharacters(amountInput.value);
+            if (maxCharacters <= 0 || isTesting) return;
+
+            isTesting = true;
+            updateCharCount();
             status.textContent = 'Analyseren…';
-            setTimeout(() => {
-                const parsedObj = parseDonation(input.value || '');
+            try {
+                const notices = [];
+                let donationMessage = trimToMaxCharacters(input.value || '', maxCharacters, 'Bericht', notices);
+                const pasteResult = await expandPasteLink(donationMessage);
+                donationMessage = pasteResult.text;
+                if (pasteResult.notice) notices.push(pasteResult.notice);
+                donationMessage = trimToMaxCharacters(donationMessage, maxCharacters, 'Paste', notices);
+
+                const parsedObj = parseDonation(donationMessage);
                 let parsed = parsedObj.results;
-
-
                 const remaining = parsedObj.freeText || '';
                 parsed = ensureDefaults(parsed, remaining);
-
-
                 parsed._freeText = parsedObj.freeText || '';
                 renderResults(out, parsed);
-
-
 
                 try {
                     out.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 } catch (e) {
-
+                    // Scrolling is optional; the test results are already rendered.
                 }
-                status.textContent = `Gevonden: ${parsed.length}`;
-            }, 50);
+                status.textContent = [`Gevonden: ${parsed.length}`, ...notices].join(' ');
+            } finally {
+                if (status.textContent === 'Analyseren…') {
+                    status.textContent = 'Test mislukt; controleer de browserconsole.';
+                }
+                isTesting = false;
+                updateCharCount();
+            }
         });
         clear && clear.addEventListener('click', () => {
             input.value = '';
             out.innerHTML = '';
             status.textContent = '';
+            updateCharCount();
         });
     }
 

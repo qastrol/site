@@ -86,16 +86,20 @@
         <p>Als je de <code>&lt;noobpower&gt;</code> alert wilt gebruiken, en na de alert de <code>gijs:</code> stem 'dit is een test' willen laten zeggen, daarna de <code>vanrossem:</code> stem 'hallo' wilt laten zeggen en daarna het <code>(fart)</code> sound effect wilt laten afspelen, in die volgorde, dan kan ziet je KerstKnallers-donatie er zo uit:</p>
         <p><code> &lt;noobpower&gt; gijs: dit is een test vanrossem: hallo (fart)</code></p>
 
-        <!-- Voorbeeld tester: gebruiker kan een donatiebericht invoeren en testen -->
-            <p><strong>Test je donatie</strong></p>
-            <p>Hier kan je eventueel je donatiebericht plakken om te controleren of alerts, TTS-stemmen en soundeffects correct herkend worden.</p>
-            <label for="donationTestInput" class="visually-hidden">Donatievoorbeeld</label>
-            <textarea id="donationTestInput" rows="3" style="width: 100%;" placeholder=""></textarea>
+        <section id="donation-tester" aria-labelledby="donationTestHeading">
+            <h2 id="donationTestHeading">Test je donatie</h2>
+            <p>Vul het donatiebedrag en -bericht in om te controleren of alerts, TTS-stemmen en soundeffects worden herkend. Het tekenlimiet is 150 tekens bij €1, plus 50 tekens per extra euro.</p>
+            <p>Een volledige Pastebin-, dpaste- of VoidPaste-URL of een Markdownlink daarnaartoe wordt automatisch uitgevouwen. Als ophalen door browserbeveiliging (CORS) niet lukt, plak de tekst rechtstreeks in het bericht. AI-soundeffects worden niet meer ondersteund; effecten zoals pitch, snelheid, echo en robot werken alleen op bekende soundeffects.</p>
+            <label for="donationTestAmount">Donatiebedrag in euro's</label>
+            <input id="donationTestAmount" type="number" min="1" step="1" required>
+            <label for="donationTestInput" class="visually-hidden">Donatiebericht</label>
+            <textarea id="donationTestInput" rows="3" placeholder=""></textarea>
             <div class="tester-controls" style="margin-top:8px; display:flex; gap:8px; align-items:center;">
-                <button id="donationTestBtn">Test</button>
+                <button id="donationTestBtn" type="button">Test</button>
                 <div id="donationTestStatus" aria-live="polite" style="margin-left:12px;color:var(--muted-text-color)"></div>
             </div>
             <div id="donationTestResult" class="tester-result"></div>
+        </section>
 
     </div>
     <br><br>

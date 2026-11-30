@@ -484,6 +484,7 @@ main.tekst {
 }
 
 /* Donation tester: make textarea and results match the surrounding .tekst styles */
+#donation-tester input[type="number"],
 #donation-tester textarea {
     width: 100%;
     max-width: 100%;
@@ -492,6 +493,16 @@ main.tekst {
     border-radius: 6px;
     background: var(--input-background);
     color: var(--input-text-color);
+}
+
+#donation-tester input[type="number"] {
+    margin-bottom: 12px;
+    font: inherit;
+}
+
+#donation-tester label:not(.visually-hidden) {
+    display: block;
+    margin: 12px 0 6px;
 }
 
 #donation-tester .tester-result ol {
