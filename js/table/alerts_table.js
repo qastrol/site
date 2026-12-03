@@ -320,6 +320,5 @@
 	{ name: "Alert voor markrutte", description: "Beschrijving voor markrutte", code: "<markrutte>" },
 	{ name: "Alert voor verdernergensom", description: "Beschrijving voor verdernergensom", code: "<verdernergensom>" },,
 	{ name: "Alert voor hard3d", description: "Beschrijving voor hard3d", code: "<hard3d>" },,,,
-	{ name: "Alert voor 369", description: "Beschrijving voor 369", code: "<369>" },
-	{ name: "Alert voor ergofmnu", description: "Beschrijving voor ergofmnu", code: "<ergofmnu>" },
-	{ name: "Alert voor clearchat", description: "Beschrijving voor clearchat", code: "<clearchat>" }];
+	{ name: "Erg of mnu?", description: "Qastrol, Lord Wout en Harde Hugo zijn noob in Human Fall Flat, erg of mnu?", code: "<ergofmnu>" },
+];
