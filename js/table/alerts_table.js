@@ -311,5 +311,10 @@
 	{ name: "Alert voor vissenisz", description: "Beschrijving voor vissenisz", code: "<vissenisz>", year: 2026 },
 	{ name: "Alert voor verdernergensom", description: "Beschrijving voor verdernergensom", code: "<verdernergensom>", year: 2026 },
 	{ name: "Alert voor hard3d", description: "Beschrijving voor hard3d", code: "<hard3d>", year: 2026 },
-	{ name: "Erg of mnu?", description: "Qastrol, Lord Wout en Harde Hugo zijn noob in Human Fall Flat, erg of mnu?", code: "<ergofmnu>", year: 2026 },
-];
+	{ name: "Erg of mnu?", description: "Qastrol, Lord Wout en Harde Hugo zijn noob in Human Fall Flat, erg of mnu?", code: "<ergofmnu>", year: 2026 },,
+	{ name: "Alert voor 369", description: "Beschrijving voor 369", code: "<369>" },
+	{ name: "Alert voor geenneus", description: "Beschrijving voor geenneus", code: "<geenneus>" },
+	{ name: "Alert voor clearchat", description: "Beschrijving voor clearchat", code: "<clearchat>" },
+	{ name: "Alert voor glitterplaatje", description: "Beschrijving voor glitterplaatje", code: "<glitterplaatje>" },
+	{ name: "Alert voor muziek", description: "Beschrijving voor muziek", code: "<muziek>" },
+	{ name: "Alert voor oppermod", description: "Beschrijving voor oppermod", code: "<oppermod>" }];
