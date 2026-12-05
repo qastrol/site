@@ -316,8 +316,6 @@
 	{ name: "Alert voor katvis", description: "Beschrijving voor katvis", code: "<katvis>" },
 	{ name: "Alert voor visauto", description: "Beschrijving voor visauto", code: "<visauto>" },
 	{ name: "Alert voor vissenisz", description: "Beschrijving voor vissenisz", code: "<vissenisz>" },
-	{ name: "Alert voor attentiongamers", description: "Beschrijving voor attentiongamers", code: "<attentiongamers>" },
-	{ name: "Alert voor markrutte", description: "Beschrijving voor markrutte", code: "<markrutte>" },
 	{ name: "Alert voor verdernergensom", description: "Beschrijving voor verdernergensom", code: "<verdernergensom>" },,
 	{ name: "Alert voor hard3d", description: "Beschrijving voor hard3d", code: "<hard3d>" },,,,
 	{ name: "Erg of mnu?", description: "Qastrol, Lord Wout en Harde Hugo zijn noob in Human Fall Flat, erg of mnu?", code: "<ergofmnu>" },
