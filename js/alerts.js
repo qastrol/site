@@ -84,9 +84,17 @@ function sortTable(n, numeric = false) {
             return ac.localeCompare(bc, 'nl', { sensitivity: 'base' });
         });
     } else if (n === 5) {
+        const parseYearRank = (raw) => {
+            const y = String(raw || '').trim();
+            if (y === '2026') return 2026;
+            if (y === '2025') return 2025;
+            const num = Number(y);
+            if (!Number.isNaN(num) && num > 0) return num;
+            return 2024;
+        };
         items.sort((a, b) => {
-            const ay = Number(a.dataset.year === '2024' ? 2024 : 2025);
-            const by = Number(b.dataset.year === '2024' ? 2024 : 2025);
+            const ay = parseYearRank(a.dataset.year);
+            const by = parseYearRank(b.dataset.year);
             return ay - by;
         });
     } else {
@@ -463,7 +471,10 @@ function renderAlertsTable() {
         const typePart = (types.length) ? types.join(', ') : '';
         const catPart = (cats.length) ? cats.join(', ') : '';
 
-        const yearBucket = (String(item.year || '').trim() === '2024') ? '2024 of eerder' : '2025';
+        const rawYear = String(item.year ?? '').trim();
+        let yearBucket = '2024 of eerder';
+        if (rawYear === '2026') yearBucket = '2026';
+        else if (rawYear === '2025') yearBucket = '2025';
         const infoParts = [];
         if (typePart) infoParts.push({ text: typePart, facet: 'type' });
         if (catPart) infoParts.push({ text: catPart, facet: 'category' });
