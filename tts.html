@@ -128,6 +128,14 @@
                     <option value="5:desc">Stemnaam (code) (Z → A)</option>
                 </select>
                 <div class="row-count" aria-live="polite">Aantal stemmen: <span id="rowCount">0</span></div>
+                <div class="view-toggle" role="group" aria-label="Weergave">
+    <button type="button" class="view-btn active" data-view="list" title="Lijstweergave" aria-label="Lijstweergave" aria-pressed="true">
+        <i class="fas fa-list" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="view-btn" data-view="compact" title="Compacte weergave" aria-label="Compacte weergave" aria-pressed="false">
+        <i class="fas fa-th" aria-hidden="true"></i>
+    </button>
+</div>
                 <button class="mobile-filter-open" aria-label="Open filters">Filters</button>
             </div>
             <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>

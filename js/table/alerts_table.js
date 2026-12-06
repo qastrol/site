@@ -314,4 +314,5 @@
 	{ name: "Muntjesman danst", description: "Muntje danst in Tomodachi Life", code: "<muntje>" },
 	{ name: "Alert voor christmas", description: "Beschrijving voor christmas", code: "<christmas>" },
 	{ name: "Qastrol's spreekbeurtrap", description: "Beschrijving voor spreekbeurt", code: "<spreekbeurt>" },
-	{ name: "Streamers Dagblad", description: "Een speciale Kerstknallers editie van het Streamers Dagblad, bekend om de dagelijkse nieuwsberichten over de Oppermod Battles. Koop je eigen exemplaar!", code: "<dagblad>" }];
+	{ name: "Streamers Dagblad", description: "Een speciale Kerstknallers editie van het Streamers Dagblad, bekend om de dagelijkse nieuwsberichten over de Oppermod Battles!", code: "<dagblad>" },
+];

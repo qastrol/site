@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Quick switch for navigation variants.
     // Change `NAV_VARIANT` to 'kerst' to enable the KerstKnallers variant.
     // One quick edit: set NAV_VARIANT = 'kerst' (default is 'default').
-    const NAV_VARIANT = 'default'; // 'default' | 'kerst'
+    const NAV_VARIANT = 'kerst'; // 'default' | 'kerst'
 
     const homeHref = NAV_VARIANT === 'kerst' ? 'kerstknallers.html' : 'index.html';
     const secondLinkHref = NAV_VARIANT === 'kerst' ? 'alerts.html' : 'noobpoints.html';
@@ -148,4 +148,35 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const list = document.querySelector('.item-listing');
+    const header = document.querySelector('.item-listing__header');
+    const buttons = document.querySelectorAll('.view-toggle .view-btn');
+    if (!list || !buttons.length) return;
+
+    const STORAGE_KEY = 'listingViewMode';
+
+    function setView(mode) {
+        const isCompact = mode === 'compact';
+        list.classList.toggle('compact-view', isCompact);
+        if (header) header.classList.toggle('is-hidden', isCompact);
+
+        buttons.forEach(btn => {
+            const active = btn.dataset.view === mode;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) { }
+    }
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.view));
+    });
+
+    let savedMode = 'list';
+    try { savedMode = localStorage.getItem(STORAGE_KEY) || 'list'; } catch (e) { }
+    setView(savedMode === 'compact' ? 'compact' : 'list');
 });
