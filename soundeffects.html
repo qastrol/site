@@ -5,49 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sound Effects | Qastrol, Lord Wout & Harde Hugo</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="images\facicon.png">
+    <link rel="icon" type="image/x-icon" href="images/facicon.png">
     <meta property="og:title" content="Sound Effects | Qastrol, Lord Wout & Harde Hugo">
-    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 10 december om 18:00!">
+    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 9 december 2026 van 17:00 tot 18:00!">
     <meta property="og:url" content="https://qastrol.github.io/site/index.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nl_NL">
     <script src="nav.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-
 </head>
 <body class="soundeffects-page">
 
     <div id="navbar"></div>
 
     <div class="content tekst">
-    <div class="page-title-card sfx" aria-hidden="true">
-        <div class="emoji">🔊</div>
-        <div class="label"><strong>Sound Effects</strong></div>
-    </div>
-    Sound effects zijn korte geluidsfragmenten die je kan toevoegen aan je TTS-bericht tijdens de KerstKnallers-livestream.
-    Je kan per donatie één of meerdere sound effects gebruiken. Klik op de kopieerknop om de soundeffectnaam naar het klembord te kopiëren en in je bericht te gebruiken.
+        <div class="page-title-card sfx" aria-hidden="true">
+            <div class="emoji">🔊</div>
+            <div class="label"><strong>Sound Effects</strong></div>
+        </div>
 
-<h4>Effecten</h4>
-<p>Je kan optionele effecten toevoegen aan een soundeffect om deze op een andere manier te laten afspelen. Deze effecten kunnen meerdere keren gebruikt worden (behalve langzamer afspelen) en kunnen gecombineerd worden. Hieronder een overzicht:</p>
+        <section class="page-intro" aria-label="Uitleg over sound effects">
+            <p class="page-intro__lead">
+                Sound effects zijn korte geluidsfragmenten die je aan je bericht toevoegt tijdens de KerstKnallers-livestream. Je kan <strong>één of meerdere sound effects</strong> per donatie gebruiken. Klik op de kopieerknop om de code naar je klembord te kopiëren.
+            </p>
 
-<table class="compact-effects-table">
-    <tr>
-        <td><strong>^</strong></td><td>Pitch omhoog</td>
-        <td><strong>_</strong></td><td>Pitch omlaag</td>
-    </tr>
-    <tr>
-        <td><strong>&gt;</strong></td><td>Sneller afspelen</td>
-        <td><strong>&lt;</strong></td><td>Langzamer afspelen (1× toepasbaar)</td>
-    </tr>
-    <tr>
-        <td><strong>%</strong></td><td>Echo</td>
-        <td><strong>#</strong></td><td>Roboteffect</td>
-    </tr>
-</table>
-
-<p>Voorbeeld: (<strong>^^%</strong>fart) zal een sound effect afspelen met twee keer pitch omhoog en één keer het echo-effect toegepast.</p>
-
+            <details class="page-intro__details">
+                <summary>Optionele audio-effecten toevoegen</summary>
+                <div class="page-intro__details-body">
+                    <p>
+                        Je kunt modifiers voor de geluidsnaam plaatsen om het geluid aan te passen. Deze kun je combineren en meerdere keren gebruiken per geluid, behalve bij langzamer afspelen:
+                    </p>
+                    <table class="compact-effects-table">
+                        <tr>
+                            <td><strong>^</strong></td><td>Pitch omhoog</td>
+                            <td><strong>_</strong></td><td>Pitch omlaag</td>
+                        </tr>
+                        <tr>
+                            <td><strong>&gt;</strong></td><td>Sneller afspelen</td>
+                            <td><strong>&lt;</strong></td><td>Langzamer afspelen (1× toepasbaar)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>%</strong></td><td>Echo</td>
+                            <td><strong>#</strong></td><td>Roboteffect</td>
+                        </tr>
+                    </table>
+                    <p class="page-intro__example">
+                        Voorbeeld: <code>(<strong>^^%</strong>fart)</code> speelt het geluid af met twee keer pitch omhoog en één keer echo.
+                    </p>
+                </div>
+            </details>
+        </section>
     </div>
 
     <div class="panel-grid">
@@ -97,28 +104,25 @@
                 </div>
             </details>
 
-            <details class="filter-option" closed>
+            <details class="filter-option">
                 <summary>Geluid afkomstig uit</summary>
                 <div class="filter-group">
                     <div id="yearFilters" style="margin:6px 0">
                     </div>
                 </div>
             </details>
-
-
-
         </aside>
 
         <main class="main-area">
             <div class="controls-row" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
                 <label for="sortSelect" style="font-weight:600;">Sorteer op:</label>
                 <select id="sortSelect" onchange="applySort()" style="padding:6px;">
-                        <option value="0:asc">Naam (A → Z)</option>
-                        <option value="0:desc">Naam (Z → A)</option>
-                        <option value="1:asc">Categorieën (A → Z)</option>
-                        <option value="1:desc">Categorieën (Z → A)</option>
-                        <option value="2:asc">Beschrijving (A → Z)</option>
-                        <option value="2:desc">Beschrijving (Z → A)</option>
+                    <option value="0:asc">Naam (A → Z)</option>
+                    <option value="0:desc">Naam (Z → A)</option>
+                    <option value="1:asc">Categorieën (A → Z)</option>
+                    <option value="1:desc">Categorieën (Z → A)</option>
+                    <option value="2:asc">Beschrijving (A → Z)</option>
+                    <option value="2:desc">Beschrijving (Z → A)</option>
                     <option value="3:asc">Lengte (kort → lang)</option>
                     <option value="3:desc">Lengte (lang → kort)</option>
                     <option value="4:asc">Geluidsnaam (A → Z)</option>
@@ -128,8 +132,8 @@
                 <button class="mobile-filter-open" aria-label="Open filters">Filters</button>
             </div>
 
-                <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>
-                <div class="item-listing__header" role="toolbar" aria-label="Sorteer kolommen">
+            <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>
+            <div class="item-listing__header" role="toolbar" aria-label="Sorteer kolommen">
                 <div class="header-left">
                     <button class="header-btn" onclick="sortTable(0)">Naam</button>
                     <span class="header-sub">/</span>
@@ -137,7 +141,7 @@
                     <span class="header-sub">/</span>
                     <button class="header-btn" onclick="sortTable(2)">Beschrijving</button>
                 </div>
-                    <div class="header-meta">
+                <div class="header-meta">
                     <button class="header-btn" onclick="sortTable(4)">Geluidsnaam</button>
                     <div>Actie</div>
                 </div>
@@ -148,7 +152,8 @@
                 <p>Geen sound effects gevonden met de huidige filters.</p>
                 <p style="font-size:0.9em;color:var(--muted-text-color);">Probeer je filters aan te passen of verwijder enkele filters om meer resultaten te zien.</p>
             </div>
-        </div>
+        </main>
+    </div>
 
     <script src="js/filter_menu.js"></script>
     <script src="js/table/soundeffects_table.js"></script>

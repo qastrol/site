@@ -5,147 +5,146 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alerts | Qastrol, Lord Wout & Harde Hugo</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="images\facicon.png">
+    <link rel="icon" type="image/x-icon" href="images/facicon.png">
     <meta property="og:title" content="Alerts | Qastrol, Lord Wout & Harde Hugo">
-    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 10 december om 18:00!">
+    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 9 december 2026 van 17:00 tot 18:00!">
     <meta property="og:url" content="https://qastrol.github.io/site/index.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nl_NL">
     <script src="nav.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
 </head>
-<body>
-
+<body class="alerts-page">
 
     <div id="navbar"></div>
+
     <div class="content tekst">
-    <div class="page-title-card alerts" aria-hidden="true">
-        <div class="emoji">🎄</div>
-        <div class="label"><strong>Alerts</strong></div>
-    </div>
-    
-
-    <p>Alerts zijn speciale effecten die je kan toevoegen aan je KerstKnallers-donatie. Dit kunnen video's, muziekjes, geluidjes of iets interactiefs zijn.</p>
-    <p>Je kan maar één alert per donatie toevoegen, maar alle alerts werken vanaf ieder bedrag. 
-        Als je een alert in je donatie wilt gebruiken, kopieer je de "alertcode" toe die tussen <code>&lt;</code> en <code>&gt;</code> staat en voeg je die toe aan de donatietekst, bijvoorbeeld <code>&lt;noobpower&gt;</code>.</p>
-        <p>Je kan ook op de alerttitel klikken voor een voorbeeld en een aantal andere opties (alert instellen als favoriet, link maken naar alert).</p>
-        <p>Klik op de "Kopieer" knop om de alertcode te kopiëren naar je klembord.</p>
-
-    </div>
-        <div class="panel-grid">
-            <aside class="sidebar filter-panel" id="filterPanel">
-                <button class="filter-toggle" id="filterToggle" aria-expanded="false">Filters</button>
-                <h3 class="filter-title">Filters</h3>
-
-                <details class="filter-option" open>
-                    <summary>Zoek</summary>
-                    <div class="filter-group">
-                        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Zoeken..." style="padding: 8px; width: 100%; margin: 6px 0;">
-                    </div>
-                </details>
-
-                <details class="filter-option" open>
-                    <summary>Favorieten</summary>
-                    <div class="filter-group">
-                        <div id="favoritesFilter" style="margin:6px 0">
-                            <div style="display:flex; align-items:center; gap:6px;">
-                                <input type="checkbox" id="filterFavorites" />
-                                <label for="filterFavorites" style="font-weight:normal;"> Favorieten</label>
-                                <span class="filter-count" style="margin-left:6px;color:#666"></span>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-
-                <details class="filter-option" open>
-                    <summary>Type alert</summary>
-                    <div class="filter-group">
-                        <div id="typeFilters" style="margin:6px 0">
-                        </div>
-                    </div>
-                </details>
-
-                <details class="filter-option" closed>
-                    <summary>Categorieën</summary>
-                    <div class="filter-group">
-                        <div id="categoryFilters" style="margin:6px 0">
-                        </div>
-                    </div>
-                </details>
-
-                <details class="filter-option" closed>
-                    <summary>Alert afkomstig uit</summary>
-                    <div class="filter-group">
-                        <div id="yearFilters" style="margin:6px 0">
-                        </div>
-                    </div>
-                </details>
-
-                <details class="filter-option" closed>
-                    <summary>Voorbeeld beschikbaar</summary>
-                    <div class="filter-group">
-                        <div style="display:flex; flex-direction:column; gap:6px; margin:6px 0;">
-                            <div style="display:flex; align-items:center; gap:6px;">
-                                <input type="checkbox" id="filterHasPreview" />
-                                <label for="filterHasPreview" style="font-weight:normal;"> Heeft voorbeeld</label>
-                                <span class="filter-count" style="margin-left:6px;color:#666"></span>
-                            </div>
-                            <div style="display:flex; align-items:center; gap:6px;">
-                                <input type="checkbox" id="filterNoPreview" />
-                                <label for="filterNoPreview" style="font-weight:normal;"> Geen voorbeeld</label>
-                                <span class="filter-count" style="margin-left:6px;color:#666"></span>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-
-            </aside>
-
-            <main class="main-area">
-                <div class="controls-row" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-                    <label for="sortSelect" style="font-weight:600;">Sorteer op:</label>
-                    <select id="sortSelect" onchange="applySort()" style="padding:6px;">
-                        <option value="0:asc">Naam (A → Z)</option>
-                        <option value="0:desc">Naam (Z → A)</option>
-                        <option value="1:asc">Beschrijving (A → Z)</option>
-                        <option value="1:desc">Beschrijving (Z → A)</option>
-                        <option value="3:asc">Type (A → Z)</option>
-                        <option value="3:desc">Type (Z → A)</option>
-                        <option value="4:asc">Categorie (A → Z)</option>
-                        <option value="4:desc">Categorie (Z → A)</option>
-                        <option value="5:desc">Jaar (oud → nieuw)</option>
-                        <option value="5:asc">Jaar (nieuw → oud)</option>
-                    </select>
-                    <div class="row-count" aria-live="polite">Aantal alerts: <span id="rowCount">0</span></div>
-                    <button class="mobile-filter-open" aria-label="Open filters">Filters</button>
-                </div>
-                <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>
-                <div class="item-listing__header" role="toolbar" aria-label="Sorteer kolommen">
-                    <div class="header-left">
-                        <button class="header-btn" onclick="sortTable(0)">Naam</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(1)">Beschrijving</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(3)">Type</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(4)">Categorieën</button>
-                    </div>
-                    <div class="header-meta">
-                        <button class="header-btn" onclick="sortTable(2)">Alertcode</button>
-                        <div style="width:12px"></div>
-                        <div>Actie</div>
-                    </div>
-                </div>
-                <ul id="alertList" class="item-listing">
-                </ul>
-                <div id="noResultsMessage" class="no-results-message" style="display:none;">
-                    <p>Geen alerts gevonden met de huidige filters.</p>
-                    <p style="font-size:0.9em;color:var(--muted-text-color);">Probeer je filters aan te passen of verwijder enkele filters om meer resultaten te zien.</p>
-                </div>
-                <br><br>
-            </main>
+        <div class="page-title-card alerts" aria-hidden="true">
+            <div class="emoji">🎄</div>
+            <div class="label"><strong>Alerts</strong></div>
         </div>
+
+        <section class="page-intro" aria-label="Uitleg over alerts">
+            <p class="page-intro__lead">
+                Alerts zijn speciale effecten, zoals video's, muziekjes, geluidjes of interactieve acties, die je aan je KerstKnallers-donatie toevoegt. Alle alerts werken vanaf ieder bedrag, met <strong>maximaal 1 alert per donatie</strong>.
+            </p>
+            <ul class="page-intro__tips">
+                <li><strong>Code gebruiken:</strong> Zet de code tussen <code>&lt;</code> en <code>&gt;</code> in je donatiebericht, bijvoorbeeld <code>&lt;noobpower&gt;</code>. Gebruik de <strong>Kopieer</strong>-knop om typefouten te voorkomen.</li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="panel-grid">
+        <aside class="sidebar filter-panel" id="filterPanel">
+            <button class="filter-toggle" id="filterToggle" aria-expanded="false">Filters</button>
+            <h3 class="filter-title">Filters</h3>
+
+            <details class="filter-option" open>
+                <summary>Zoek</summary>
+                <div class="filter-group">
+                    <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Zoeken..." style="padding: 8px; width: 100%; margin: 6px 0;">
+                </div>
+            </details>
+
+            <details class="filter-option" open>
+                <summary>Favorieten</summary>
+                <div class="filter-group">
+                    <div id="favoritesFilter" style="margin:6px 0">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="checkbox" id="filterFavorites" />
+                            <label for="filterFavorites" style="font-weight:normal;"> Favorieten</label>
+                            <span class="filter-count" style="margin-left:6px;color:#666"></span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="filter-option" open>
+                <summary>Type alert</summary>
+                <div class="filter-group">
+                    <div id="typeFilters" style="margin:6px 0">
+                    </div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Categorieën</summary>
+                <div class="filter-group">
+                    <div id="categoryFilters" style="margin:6px 0">
+                    </div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Alert afkomstig uit</summary>
+                <div class="filter-group">
+                    <div id="yearFilters" style="margin:6px 0">
+                    </div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Voorbeeld beschikbaar</summary>
+                <div class="filter-group">
+                    <div style="display:flex; flex-direction:column; gap:6px; margin:6px 0;">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="checkbox" id="filterHasPreview" />
+                            <label for="filterHasPreview" style="font-weight:normal;"> Heeft voorbeeld</label>
+                            <span class="filter-count" style="margin-left:6px;color:#666"></span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="checkbox" id="filterNoPreview" />
+                            <label for="filterNoPreview" style="font-weight:normal;"> Geen voorbeeld</label>
+                            <span class="filter-count" style="margin-left:6px;color:#666"></span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </aside>
+
+        <main class="main-area">
+            <div class="controls-row" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <label for="sortSelect" style="font-weight:600;">Sorteer op:</label>
+                <select id="sortSelect" onchange="applySort()" style="padding:6px;">
+                    <option value="0:asc">Naam (A → Z)</option>
+                    <option value="0:desc">Naam (Z → A)</option>
+                    <option value="1:asc">Beschrijving (A → Z)</option>
+                    <option value="1:desc">Beschrijving (Z → A)</option>
+                    <option value="3:asc">Type (A → Z)</option>
+                    <option value="3:desc">Type (Z → A)</option>
+                    <option value="4:asc">Categorie (A → Z)</option>
+                    <option value="4:desc">Categorie (Z → A)</option>
+                    <option value="5:desc">Jaar (oud → nieuw)</option>
+                    <option value="5:asc">Jaar (nieuw → oud)</option>
+                </select>
+                <div class="row-count" aria-live="polite">Aantal alerts: <span id="rowCount">0</span></div>
+                <button class="mobile-filter-open" aria-label="Open filters">Filters</button>
+            </div>
+            <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>
+            <div class="item-listing__header" role="toolbar" aria-label="Sorteer kolommen">
+                <div class="header-left">
+                    <button class="header-btn" onclick="sortTable(0)">Naam</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(1)">Beschrijving</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(3)">Type</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(4)">Categorieën</button>
+                </div>
+                <div class="header-meta">
+                    <button class="header-btn" onclick="sortTable(2)">Alertcode</button>
+                    <div style="width:12px"></div>
+                    <div>Actie</div>
+                </div>
+            </div>
+            <ul id="alertList" class="item-listing">
+            </ul>
+            <div id="noResultsMessage" class="no-results-message" style="display:none;">
+                <p>Geen alerts gevonden met de huidige filters.</p>
+                <p style="font-size:0.9em;color:var(--muted-text-color);">Probeer je filters aan te passen of verwijder enkele filters om meer resultaten te zien.</p>
+            </div>
+        </main>
+    </div>
 
     <script src="js/table/alertslinks.js"></script>
     <script src="js/load_alerts_links.js"></script>

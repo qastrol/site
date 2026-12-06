@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home | Qastrol, Lord Wout & Harde Hugo</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="images\facicon.png">
+    <link rel="icon" type="image/x-icon" href="images/facicon.png">
     <meta property="og:title" content="Qastrol, Lord Wout & Harde Hugo">
-    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 9 december van 17:00-18:00!">
+    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 9 december 2026 van 17:00 tot 18:00!">
     <meta property="og:url" content="https://qastrol.github.io/site/index.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nl_NL">
@@ -21,89 +21,108 @@
     <div id="navbar"></div>
 
     <!-- Welkomstbericht en inhoud voor de homepage -->
-    <div class="content tekst">
-        <h1>Welkom!</h1>
-        <h1><img src="images/logosklein2.png" width="300" alt="Logo's" class="nav-logo"></h1>
-        <p>Dit is een speciale website voor de KerstKnallers livestream van Qastrol, LordWout en Harde Hugo, woensdag 9 december 2026 van 17:00 tot 18:00.</p>
-        <p>Lees ook over Qastrol's andere Kerstknallers-stream: <a href="slimstemens.html">De Slimste Mens van Twitch</a>.</p>
-        <div class="quick-cards" aria-hidden="false">
-            <a class="quick-card alerts" href="alerts.html" title="Alerts">
-                <div class="emoji">🎄</div>
-                <div class="label"><strong>Alerts</strong></div>
-                <div class="code">&lt;alert&gt;</div>
-            </a>
-            <a class="quick-card tts" href="tts.html" title="TTS stemmen">
-                <div class="emoji">🗣️</div>
-                <div class="label"><strong>TTS</strong></div>
-                <div class="code">tts:</div>
-            </a>
-            <a class="quick-card sfx" href="soundeffects.html" title="Sound effects">
-                <div class="emoji">🔊</div>
-                <div class="label"><strong>Sound effects</strong></div>
-                <div class="code">(sound)</div>
-            </a>
-            <a class="quick-card donate" href="https://www.npo3fm.nl/kominactie/acties/kerstknallers-2025/doneren" title="Doneer">
-                <div class="emoji">💸</div>
-                <div class="label"><strong>Doneer!</strong></div>
+    <main class="content tekst home-page">
+        <header class="home-hero">
+            <img src="images/logosklein2.png" width="300" alt="Logo's van de stream" class="nav-logo">
+            <p class="home-lead">
+                Dit is de overzichtspagina voor de KerstKnallers-livestream van <strong>Qastrol, Lord Wout en Harde Hugo</strong> op <strong>woensdag 9 december 2026 van 17:00 tot 18:00</strong>.
+            </p>
+        </header>
+
+        <section class="home-section" aria-labelledby="howItWorksHeading">
+            <h2 id="howItWorksHeading">Zo werkt het</h2>
+            <ol class="steps-grid">
+                <li class="step-card">
+                    <span class="step-number" aria-hidden="true">1</span>
+                    <h3>Kies je effecten</h3>
+                    <p>Gebruik <strong>één alert</strong> (<code>&lt;noobpower&gt;</code>), <strong>één of meer TTS-stemmen</strong> (<code>vanrossem:</code>) en/of <strong>één of meerdere sound effects</strong> (<code>(fart)</code>) in je donatie.</p>
+                </li>
+                <li class="step-card">
+                    <span class="step-number" aria-hidden="true">2</span>
+                    <h3>Plak in je bericht</h3>
+                    <p>Plaats alle gekozen codes en tekst in het vak <em>"Je persoonlijke bericht"</em> bij je donatie. Gebruik de <strong>Kopieer</strong>-knop om makkelijk een code te kopiëren.</p>
+                </li>
+                <li class="step-card">
+                    <span class="step-number" aria-hidden="true">3</span>
+                    <h3>Voorbeeldweergaves</h3>
+                    <p>Klik op een titel in een overzicht voor voorbeeldweergaves (waar beschikbaar).</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="home-section" aria-labelledby="categoriesHeading">
+            <h2 id="categoriesHeading">De drie onderdelen</h2>
+            <ul class="feature-list">
+                <li class="feature-item feature-item--alerts">
+                    <span class="feature-emoji" aria-hidden="true">🎄</span>
+                    <h3>Alerts</h3>
+                    <p>Filmpjes, muziekjes, geluidjes of interactieve acties (maximaal 1 per donatie).</p>
+                    <p class="feature-link"><a href="alerts.html">Bekijk alle <span id="alertsCount"></span> alerts →</a></p>
+                </li>
+                <li class="feature-item feature-item--tts">
+                    <span class="feature-emoji" aria-hidden="true">🗣️</span>
+                    <h3>TTS-stemmen</h3>
+                    <p>Laat een stem je bericht voorlezen; je mag meerdere stemmen achter elkaar gebruiken.</p>
+                    <p class="feature-link"><a href="tts.html">Bekijk alle <span id="ttsCount"></span> TTS-stemmen →</a></p>
+                </li>
+                <li class="feature-item feature-item--sfx">
+                    <span class="feature-emoji" aria-hidden="true">🔊</span>
+                    <h3>Sound effects</h3>
+                    <p>Korte geluidsfragmenten tussendoor of aan het eind van je bericht.</p>
+                    <p class="feature-link"><a href="soundeffects.html">Bekijk alle <span id="soundEffectsCount"></span> sound effects →</a></p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="home-section example-box" aria-labelledby="exampleHeading">
+            <h2 id="exampleHeading">Voorbeeld van een donatiebericht</h2>
+            <p>
+                Wil je eerst de alert <code>&lt;noobpower&gt;</code>, daarna <code>gijs:</code> met <em>"dit is een test"</em>, dan <code>vanrossem:</code> met <em>"hallo"</em> en tot slot <code>(fart)</code>? Dan vul je dit in:
+            </p>
+            <pre class="code-sample"><code>&lt;noobpower&gt; gijs: dit is een test vanrossem: hallo (fart)</code></pre>
+        </section>
+
+        <div class="home-donate-row">
+            <a class="donate-button" href="https://www.npo3fm.nl/kominactie/acties/kerstknallers-2026/doneren" target="_blank" rel="noopener noreferrer">
+                <span>Doneer hier</span>
             </a>
         </div>
 
-        <p><strong>Hoe werkt het?</strong></p>
-
-        <ul>
-            <li>Aan elke KerstKnallers donatie tijdens deze stream kan je één alert, één of meerdere TTS stemmen en/of één of meerdere sound effects toevoegen.</li>
-            <ul>
-                <li>Alerts kunnen filmpjes, muziekjes, geluidjes of iets interactiefs zijn.</li>
-                <ul>
-                    <li>Als je een alert wilt toevoegen aan je donatie, voeg je de "alertcode" toe aan het donatiebericht, bijvoorbeeld: <code>&lt;noobpower&gt;</code></li>
-                    <li><a href="alerts.html">Bekijk alle <span id="alertsCount"></span> alerts</a></li>
-                    </ul>
-                <li>Text To Speech-stemmen lezen (een deel van) je donatiebericht voor in de stream.</li>
-                <ul>
-                    <li>Je kan één of meerdere TTS stem gebruiken in je donatiebericht, door de stemnaam in het donatiebericht te plaatsen, bijvoorbeeld: <code>vanrossem: Ik ben Maarten van Rossem gertverhulst: Ik ben Gert Verhulst</code></li>
-                    <li><a href="tts.html">Bekijk alle <span id="ttsCount"></span> TTS stemmen</a></li>
-                    </ul>
-                <li>Sound effects zijn geluiden die in je donatiebericht worden afgespeeld.</li>
-                <ul>
-                    <li>Je kan één of meerdere sound effects toevoegen aan je donatiebericht, door de soundeffectnaam in je donatiebericht te plaatsen, bijvoorbeeld: <code>(fart)</code>.</li>
-                    <li><a href="soundeffects.html">Bekijk alle <span id="soundEffectsCount"></span> sound effects</a></li>
-                    </ul></ul>
-                <li>Plaats je alert, TTS stem(men) en/of sound effect(s) naar keuze in het vak "Je persoonlijke bericht" bij je donatie.</li>
-                <ul>
-                    <li>Met de "Kopieer" knop kopieer je altijd de juiste alertcode, TTS stemnaam of soundeffectnaam.</li>
-                    <li>Voor sommige alerts, tts stemmen of sound effects zijn er ook voorbeeldweergaven beschikbaar. Klik hiervoor op de titel van een alert, TTS stem of sound effect.</li>
-                    <ul>
-                        <li>In dit menu kan je ook een alert, tts stem of sound effect opslaan als favoriet, of een deelbare link maken.</li>
-                    </ul>
-                </ul>
-                <li>Je kan <a href="https://pastebin.com/">Pastebin</a>, <a href="https://dpaste.org">dpaste</a> of <a href="https://voidpaste.com/">VoidPaste</a> gebruiken om het standaard tekenlimiet van Serious Request donaties (150 tekens) te omzeilen. Met 1 euro krijg je 150 tekens (hetzelfde als via Serious Request) en met elke euro daarbovenop krijg je 50 extra tekens. Hiermee kan je bijvoorbeeld langere TTS-berichten sturen. Als de volledige inhoud van "Je persoonlijke bericht" bijvoorbeeld "pastebin.com/abcdefgh" is (alleen de link, geen andere tekst), wordt de tekst die je op de Pastebin-pagina hebt getypt gebruikt als donatiebericht. Zorg ervoor dat de Pastebin-pagina ingesteld staat als "Unlisted".</li>
-                <li><a href="https://www.npo3fm.nl/kominactie/acties/kerstknallers-2025/doneren">Doneer hier!</a></li>
-            </ul>
-
-
-
-        <p><strong>Voorbeeld:</strong></p>
-        <p>Als je de <code>&lt;noobpower&gt;</code> alert wilt gebruiken, en na de alert de <code>gijs:</code> stem 'dit is een test' willen laten zeggen, daarna de <code>vanrossem:</code> stem 'hallo' wilt laten zeggen en daarna het <code>(fart)</code> sound effect wilt laten afspelen, in die volgorde, dan kan ziet je KerstKnallers-donatie er zo uit:</p>
-        <p><code> &lt;noobpower&gt; gijs: dit is een test vanrossem: hallo (fart)</code></p>
-
-        <section id="donation-tester" aria-labelledby="donationTestHeading">
-            <h2 id="donationTestHeading">Test je donatie</h2>
-            <p>Vul het donatiebedrag en -bericht in om te controleren of alerts, TTS-stemmen en soundeffects worden herkend. Het tekenlimiet is 150 tekens bij €1, plus 50 tekens per extra euro.</p>
-            <label for="donationTestAmount">Donatiebedrag in euro's</label>
-            <input id="donationTestAmount" type="number" min="1" step="1" required>
-            <label for="donationTestInput" class="visually-hidden">Donatiebericht</label>
-            <textarea id="donationTestInput" rows="3" placeholder=""></textarea>
-            <div class="tester-controls" style="margin-top:8px; display:flex; gap:8px; align-items:center;">
-                <button id="donationTestBtn" type="button">Test</button>
-                <div id="donationTestStatus" aria-live="polite" style="margin-left:12px;color:var(--muted-text-color)"></div>
+        <section id="donation-tester" class="home-section tester-card" aria-labelledby="donationTestHeading">
+            <div class="tester-card__header">
+                <div>
+                    <h2 id="donationTestHeading">Test je donatie</h2>
+                    <p class="tester-card__subtitle">
+                        Controleer welke alerts, TTS-stemmen en sound effects worden herkend.
+                    </p>
+                </div>
+                <span id="donationCharCount" class="tester-counter" aria-live="polite">0 / 150 tekens</span>
             </div>
-            <div id="donationTestResult" class="tester-result"></div>
+
+            <div class="tester-field">
+                <label for="donationTestInput">Donatiebericht</label>
+                <textarea id="donationTestInput" rows="3" maxlength="150" placeholder="Bijv. &lt;noobpower&gt; vanrossem: hallo allemaal (fart)"></textarea>
+            </div>
+
+            <div class="tester-actions">
+                <button id="donationTestBtn" type="button" class="tester-btn tester-btn--primary">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                    <span>Test bericht</span>
+                </button>
+                <button id="donationTestClear" type="button" class="tester-btn tester-btn--secondary">
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                    <span>Wissen</span>
+                </button>
+                <span id="donationTestStatus" class="tester-status" aria-live="polite"></span>
+            </div>
+
+            <div id="donationTestResult" class="tester-result" aria-live="polite"></div>
         </section>
 
-    </div>
-    <br><br>
-
-    </div>
+        <p class="home-secondary-link">
+            Bekijk <a href="slimstemens.html">De Slimste Mens van Twitch</a> voor meer info over Qastrol's andere Kerstknallers stream op zaterdag 12 december.
+        </p>
+    </main>
 
     <!-- Verwijzing naar nav.js, laad het script aan het einde van de body -->
     <script src="nav.js"></script>
@@ -114,6 +133,6 @@
     <script src="js/table/noobpoints_table.js"></script>
     <script src="js/index.js"></script>
     <script src="js/test_donation.js"></script>
-    
+
 </body>
 </html>

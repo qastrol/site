@@ -5,155 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Text To Speech-stemmen | Qastrol, Lord Wout & Harde Hugo</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="images\facicon.png">
+    <link rel="icon" type="image/x-icon" href="images/facicon.png">
     <meta property="og:title" content="Text To Speech-stemmen | Qastrol, Lord Wout & Harde Hugo">
-    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 10 december om 18:00!">
+    <meta property="og:description" content="Een speciale website voor de Alerts, TTS stemmen en geluidseffecten van de KerstKnallers-stream van Qastrol, Lord Wout en Harde Hugo: woensdag 9 december 2026 van 17:00 tot 18:00!">
     <meta property="og:url" content="https://qastrol.github.io/site/index.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="nl_NL">
     <script src="nav.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
 </head>
 <body class="tts-page">
+
     <div id="navbar"></div>
+
     <div class="content tekst">
-    <div class="page-title-card tts" aria-hidden="true">
-        <div class="emoji">🗣️</div>
-        <div class="label"><strong>Text To Speech-stemmen</strong></div>
+        <div class="page-title-card tts" aria-hidden="true">
+            <div class="emoji">🗣️</div>
+            <div class="label"><strong>Text To Speech-stemmen</strong></div>
+        </div>
+
+        <section class="page-intro" aria-label="Uitleg over TTS-stemmen">
+            <p class="page-intro__lead">
+                TTS-stemmen lezen (een deel van) je donatiebericht voor tijdens de KerstKnallers-livestream. Voeg de stemcode toe aan je bericht, bijvoorbeeld <code>vanrossem:</code> voor Maarten van Rossem. Je mag <strong>één of meerdere stemmen</strong> achter elkaar in één donatie gebruiken.
+            </p>
+            <ul class="page-intro__tips">
+                <li><strong>Talen per dienst:</strong> Cartesia-stemmen werken in elke taal, TTSMonster-stemmen werken alleen in het Engels, bij Microsoft en Google verschilt de taal per stem.</li>
+            </ul>
+        </section>
     </div>
-    <p>TTS-stemmen lezen (een deel) van je donatiebericht voor tijdens de KerstKnallers-livestream. 
-        Je kan een TTS-stem toevoegen aan je donatiebericht door de "stemcode" toe te voegen aan je donatiebericht, bijvoorbeeld <code>vanrossem:</code> om de stem van Maarten van Rossem te gebruiken. Je kan bij elke donatie één of meerdere stemmen tegelijk gebruiken in je donatiebericht.</p>
-        
-        <p>De AI-stemmen van Cartesia werken in elke taal. Bij de stemmen van Microsoft en Google verschilt de taal per stem. De AI stemmen van TTSMonster werken alleen in het Engels.</p>
 
-        <p>Je kan <a href="https://pastebin.com/">Pastebin</a>, <a href="https://dpaste.org">dpaste</a> of <a href="https://voidpaste.com/">VoidPaste</a> gebruiken om het Twitch-tekenlimiet te omzeilen. Via deze websites is het limiet op maximaal 5000 tekens. Als het volledige TTS-bericht bijvoorbeeld "pastebin.com/abcdefgh" is, wordt de inhoud van de Pastebin gebruikt als donatietekst. Zorg ervoor dat de Pastebin-pagina ingesteld staat als "Unlisted".</p>
+    <div class="panel-grid">
+        <aside class="sidebar filter-panel" id="filterPanel">
+            <button class="filter-toggle" id="filterToggle" aria-expanded="false">Filters</button>
+            <h3 class="filter-title">Filters</h3>
 
-        </div>
+            <details class="filter-option" open>
+                <summary>Zoek</summary>
+                <div class="filter-group">
+                    <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Zoeken..." style="padding: 8px; width: 100%; margin: 6px 0;">
+                </div>
+            </details>
 
-        <div class="panel-grid">
-            <aside class="sidebar filter-panel" id="filterPanel">
-                <button class="filter-toggle" id="filterToggle" aria-expanded="false">Filters</button>
-                <h3 class="filter-title">Filters</h3>
-
-                <details class="filter-option" open>
-                    <summary>Zoek</summary>
-                    <div class="filter-group">
-                        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Zoeken..." style="padding: 8px; width: 100%; margin: 6px 0;">
-                    </div>
-                </details>
-
-                <details class="filter-option" open>
-                    <summary>Favorieten</summary>
-                    <div class="filter-group">
-                        <div id="favoritesFilter" style="margin:6px 0">
-                            <div style="display:flex; align-items:center; gap:6px;">
-                                <input type="checkbox" id="filterFavorites" />
-                                <label for="filterFavorites" style="font-weight:normal;"> Favorieten</label>
-                                <span class="filter-count" style="margin-left:6px;color:#666"></span>
-                            </div>
+            <details class="filter-option" open>
+                <summary>Favorieten</summary>
+                <div class="filter-group">
+                    <div id="favoritesFilter" style="margin:6px 0">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="checkbox" id="filterFavorites" />
+                            <label for="filterFavorites" style="font-weight:normal;"> Favorieten</label>
+                            <span class="filter-count" style="margin-left:6px;color:#666"></span>
                         </div>
                     </div>
-                </details>
-
-                <details class="filter-option" open>
-                    <summary>TTS-dienst</summary>
-                    <div class="filter-group">
-                        <div id="categoryFilters"></div>
-                    </div>
-                </details>
-
-                <details class="filter-option" open>
-                    <summary>AI</summary>
-                    <div class="filter-group">
-                        <div id="typeFilters"></div>
-                    </div>
-                </details>
-                
-                <details class="filter-option">
-                    <summary>Categorieën</summary>
-                    <div class="filter-group">
-                        <div id="sourceFilters"></div>
-                    </div>
-                </details>
-
-                <details class="filter-option">
-                    <summary>Ondersteunt audio tags</summary>
-                    <div class="filter-group">
-                        <div id="audioTagFilters"></div>
-                    </div>
-                </details>
-
-                <details class="filter-option">
-                    <summary>Type stem</summary>
-                    <div class="filter-group">
-                        <div id="genderFilters"></div>
-                    </div>
-                </details>
-
-                <details class="filter-option">
-                    <summary>Talen</summary>
-                    <div class="filter-group">
-                        <div id="languageFilters"></div>
-                    </div>
-                </details>
-
-                <details class="filter-option" closed>
-                    <summary>Stem afkomstig uit</summary>
-                    <div class="filter-group">
-                        <div id="yearFilters" style="margin:6px 0">
-                        </div>
-                    </div>
-                </details>
-                </aside>
-
-            <main class="main-area">
-                <div class="controls-row" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-                    <label for="sortSelect" style="font-weight:600;">Sorteer op:</label>
-                    <select id="sortSelect" onchange="applySort()" style="padding:6px;">
-                        <option value="0:asc">Naam (A → Z)</option>
-                        <option value="0:desc">Naam (Z → A)</option>
-                        <option value="1:asc">TTS-dienst (A → Z)</option>
-                        <option value="1:desc">TTS-dienst (Z → A)</option>
-                        <option value="2:asc">Type stem (A → Z)</option>
-                        <option value="2:desc">Type stem (Z → A)</option>
-                        <option value="3:asc">Taal (A → Z)</option>
-                        <option value="3:desc">Taal (Z → A)</option>
-                        <option value="4:asc">Beschrijving (A → Z)</option>
-                        <option value="4:desc">Beschrijving (Z → A)</option>
-                        <option value="5:asc">Stemnaam (code) (A → Z)</option>
-                        <option value="5:desc">Stemnaam (code) (Z → A)</option>
-                    </select>
-                    <div class="row-count" aria-live="polite">Aantal stemmen: <span id="rowCount">0</span></div>
-                    <button class="mobile-filter-open" aria-label="Open filters">Filters</button>
                 </div>
-                <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>
-                <div class="item-listing__header" role="toolbar" aria-label="Sorteer kolommen">
-                    <div class="header-left">
-                        <button class="header-btn" onclick="sortTable(0)">Stemnaam</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(1)">TTS-dienst</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(2)">Type stem</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(3)">Talen</button>
-                        <span class="header-sub">/</span>
-                        <button class="header-btn" onclick="sortTable(4)">Beschrijving</button>
-                    </div>
-                    <div class="header-meta">
-                        <button class="header-btn" onclick="sortTable(5)">Stemnaam</button>
-                        <div style="width:12px"></div>
-                        <div>Actie</div>
+            </details>
+
+            <details class="filter-option" open>
+                <summary>TTS-dienst</summary>
+                <div class="filter-group">
+                    <div id="categoryFilters"></div>
+                </div>
+            </details>
+
+            <details class="filter-option" open>
+                <summary>AI</summary>
+                <div class="filter-group">
+                    <div id="typeFilters"></div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Categorieën</summary>
+                <div class="filter-group">
+                    <div id="sourceFilters"></div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Ondersteunt audio tags</summary>
+                <div class="filter-group">
+                    <div id="audioTagFilters"></div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Type stem</summary>
+                <div class="filter-group">
+                    <div id="genderFilters"></div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Talen</summary>
+                <div class="filter-group">
+                    <div id="languageFilters"></div>
+                </div>
+            </details>
+
+            <details class="filter-option">
+                <summary>Stem afkomstig uit</summary>
+                <div class="filter-group">
+                    <div id="yearFilters" style="margin:6px 0">
                     </div>
                 </div>
-                <ul id="ttsList" class="item-listing">
-                </ul>
-                <div id="noResultsMessage" class="no-results-message" style="display:none;">
-                    <p>Geen stemmen gevonden met de huidige filters.</p>
-                    <p style="font-size:0.9em;color:var(--muted-text-color);">Probeer je filters aan te passen of verwijder enkele filters om meer resultaten te zien.</p>
+            </details>
+        </aside>
+
+        <main class="main-area">
+            <div class="controls-row" style="margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <label for="sortSelect" style="font-weight:600;">Sorteer op:</label>
+                <select id="sortSelect" onchange="applySort()" style="padding:6px;">
+                    <option value="0:asc">Naam (A → Z)</option>
+                    <option value="0:desc">Naam (Z → A)</option>
+                    <option value="1:asc">TTS-dienst (A → Z)</option>
+                    <option value="1:desc">TTS-dienst (Z → A)</option>
+                    <option value="2:asc">Type stem (A → Z)</option>
+                    <option value="2:desc">Type stem (Z → A)</option>
+                    <option value="3:asc">Taal (A → Z)</option>
+                    <option value="3:desc">Taal (Z → A)</option>
+                    <option value="4:asc">Beschrijving (A → Z)</option>
+                    <option value="4:desc">Beschrijving (Z → A)</option>
+                    <option value="5:asc">Stemnaam (code) (A → Z)</option>
+                    <option value="5:desc">Stemnaam (code) (Z → A)</option>
+                </select>
+                <div class="row-count" aria-live="polite">Aantal stemmen: <span id="rowCount">0</span></div>
+                <button class="mobile-filter-open" aria-label="Open filters">Filters</button>
+            </div>
+            <div id="activeFiltersContainer" class="active-filters" style="display:none;margin-bottom:8px"></div>
+            <div class="item-listing__header" role="toolbar" aria-label="Sorteer kolommen">
+                <div class="header-left">
+                    <button class="header-btn" onclick="sortTable(0)">Stemnaam</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(1)">TTS-dienst</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(2)">Type stem</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(3)">Talen</button>
+                    <span class="header-sub">/</span>
+                    <button class="header-btn" onclick="sortTable(4)">Beschrijving</button>
                 </div>
-            </main>
-        </div>
+                <div class="header-meta">
+                    <button class="header-btn" onclick="sortTable(5)">Stemnaam</button>
+                    <div style="width:12px"></div>
+                    <div>Actie</div>
+                </div>
+            </div>
+            <ul id="ttsList" class="item-listing">
+            </ul>
+            <div id="noResultsMessage" class="no-results-message" style="display:none;">
+                <p>Geen stemmen gevonden met de huidige filters.</p>
+                <p style="font-size:0.9em;color:var(--muted-text-color);">Probeer je filters aan te passen of verwijder enkele filters om meer resultaten te zien.</p>
+            </div>
+        </main>
+    </div>
 
     <script src="js/filter_menu.js"></script>
     <script src="js/table/tts_table.js"></script>
