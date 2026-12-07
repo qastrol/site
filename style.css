@@ -1168,6 +1168,8 @@ details.filter-option:not([open]) > summary::after {
     .mobile-code-label { font-weight: 600; font-size: 0.9rem; color: rgba(0,0,0,0.7); white-space:nowrap; }
     /* Reserve slightly less space to the right of the code so the whole card can be narrower */
     .mobile-code-left .item-code-inline { flex: 1 1 auto; max-width: calc(100% - 64px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .soundeffects-page .mobile-code-left .item-code-inline { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+    .soundeffects-page .mobile-code-left .item-code-inline.code-fit-nowrap { white-space: nowrap; }
     .mobile-copy-code {
         background: var(--button-background-color);
         color: var(--button-text-color);
@@ -2240,12 +2242,15 @@ details.filter-option:not([open]) > summary::after {
 .item-listing.compact-view .item-meta .item-code {
     display: block !important;
     font-size: 0.85rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
     min-width: 0;
-    flex: 1 1 auto;
+    flex: 1 1 0%;
 }
+
+.item-listing.compact-view .item-meta .item-code.code-fit-nowrap { white-space: nowrap; }
 
 .item-listing.compact-view .item-actions,
 .soundeffects-page .item-listing.compact-view .item-actions,
@@ -2254,9 +2259,98 @@ details.filter-option:not([open]) > summary::after {
     flex-shrink: 0;
 }
 
+.compact-preview-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--table-border-color);
+    border-radius: 50%;
+    background: var(--sidebar-background);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.soundeffects-page .item-listing.compact-view .compact-preview-btn:not([hidden]),
+.tts-page .item-listing.compact-view .compact-preview-btn:not([hidden]) {
+    display: inline-flex;
+}
+
+.compact-preview-btn:hover,
+.compact-preview-btn:focus-visible {
+    background: var(--button-background-color);
+    color: var(--button-text-color);
+}
+
+.compact-preview-btn[hidden] {
+    display: none !important;
+}
+
 .item-listing.compact-view .item-meta .copy-code {
     display: inline-block !important;
     padding: 4px 8px;
     font-size: 0.85rem;
     min-width: 0;
+}
+
+/* Extra info naast/onder de preview in de modal */
+.preview-details {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--table-border-color);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preview-details__desc {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.preview-details__meta {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted-text-color);
+}
+
+.preview-details__code-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--muted-text-color);
+}
+
+.preview-details__code {
+    font-family: monospace;
+    background: var(--sidebar-background);
+    border: 1px solid var(--table-border-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-color);
+}
+
+@media (min-width: 640px) {
+    .preview-body--with-info {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        text-align: left;
+    }
+
+    .preview-body--with-info .preview-details {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        padding-left: 14px;
+        border-left: 1px solid var(--table-border-color);
+    }
 }

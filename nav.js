@@ -156,7 +156,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll('.view-toggle .view-btn');
     if (!list || !buttons.length) return;
 
-    const STORAGE_KEY = 'listingViewMode';
+    const defaultMode = document.body.classList.contains('alerts-page') ? 'list' : 'compact';
+    const STORAGE_KEY = `listingViewMode:${list.id}`;
+    const observedWidths = new WeakMap();
+    let codeFitScheduled = false;
+    let codeResizeObserver;
+    const supportsResizeObserver = typeof ResizeObserver !== 'undefined';
 
     function setView(mode) {
         const isCompact = mode === 'compact';
@@ -169,14 +174,75 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
 
+        scheduleCodeFit();
         try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) { }
     }
+
+    function fitCompactCodes() {
+        const isCompact = list.classList.contains('compact-view');
+        list.querySelectorAll('.item-meta .item-code').forEach(code => {
+            code.style.fontSize = '';
+            code.classList.remove('code-fit-nowrap');
+            if (!isCompact || getComputedStyle(code).display === 'none') return;
+
+            code.classList.add('code-fit-nowrap');
+            let fontSize = parseFloat(getComputedStyle(code).fontSize);
+            const minFontSize = 8;
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const style = getComputedStyle(code);
+            const availableTextWidth = code.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            while (range.getBoundingClientRect().width > availableTextWidth && fontSize > minFontSize) {
+                fontSize = Math.max(minFontSize, fontSize - 0.25);
+                code.style.fontSize = `${fontSize}px`;
+            }
+
+            code.classList.remove('code-fit-nowrap');
+        });
+    }
+
+    function scheduleCodeFit() {
+        if (codeFitScheduled) return;
+        codeFitScheduled = true;
+        const fit = () => {
+            codeFitScheduled = false;
+            fitCompactCodes();
+        };
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(fit);
+        else setTimeout(fit, 0);
+    }
+
+    function observeCodeWidths() {
+        if (supportsResizeObserver) {
+            if (!codeResizeObserver) {
+                codeResizeObserver = new ResizeObserver(entries => {
+                    let widthChanged = false;
+                    entries.forEach(entry => {
+                        const width = entry.contentRect.width;
+                        const previousWidth = observedWidths.get(entry.target);
+                        observedWidths.set(entry.target, width);
+                        if (previousWidth === undefined || Math.abs(previousWidth - width) > 0.5) widthChanged = true;
+                    });
+                    if (widthChanged) scheduleCodeFit();
+                });
+            }
+
+            codeResizeObserver.disconnect();
+            list.querySelectorAll('.item-meta').forEach(meta => codeResizeObserver.observe(meta));
+        }
+        scheduleCodeFit();
+    }
+
+    const listObserver = new MutationObserver(observeCodeWidths);
+    listObserver.observe(list, { childList: true, attributes: true, attributeFilter: ['class'] });
+    if (!supportsResizeObserver) window.addEventListener('resize', scheduleCodeFit);
 
     buttons.forEach(btn => {
         btn.addEventListener('click', () => setView(btn.dataset.view));
     });
 
-    let savedMode = 'list';
-    try { savedMode = localStorage.getItem(STORAGE_KEY) || 'list'; } catch (e) { }
-    setView(savedMode === 'compact' ? 'compact' : 'list');
+    let savedMode = defaultMode;
+    try { savedMode = localStorage.getItem(STORAGE_KEY) || defaultMode; } catch (e) { }
+    setView(savedMode === 'list' ? 'list' : 'compact');
+    observeCodeWidths();
 });

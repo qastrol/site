@@ -180,6 +180,15 @@ function renderTtsTable() {
 
         const actions = document.createElement('div');
         actions.className = 'item-actions';
+        const previewBtn = document.createElement('button');
+        previewBtn.type = 'button';
+        previewBtn.className = 'compact-preview-btn';
+        previewBtn.title = 'Voorbeeld afspelen';
+        previewBtn.setAttribute('aria-label', `Speel voorbeeld van ${item.name || 'TTS-stem'} af`);
+        previewBtn.hidden = true;
+        previewBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
+        previewBtn.addEventListener('click', () => playCompactPreview(item.name, item.code));
+        actions.appendChild(previewBtn);
         const code = document.createElement('div');
         code.className = 'item-code';
         code.textContent = item.code || '';
@@ -933,6 +942,23 @@ function normalizeNameForFile(text) {
     return (text || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
 }
 
+let compactPreviewAudio;
+
+function playCompactPreview(displayName, code) {
+    const key = normalizeNameForFile(code ? code.replace(':', '') : displayName || '');
+    if (!compactPreviewAudio) compactPreviewAudio = new Audio();
+
+    compactPreviewAudio.pause();
+    compactPreviewAudio.currentTime = 0;
+    compactPreviewAudio.onerror = null;
+    compactPreviewAudio.src = `tts/${key}.mp3`;
+    compactPreviewAudio.load();
+    const playback = compactPreviewAudio.play();
+    if (playback && typeof playback.catch === 'function') {
+        playback.catch(error => console.error('Preview-audio afspelen mislukt:', error));
+    }
+}
+
 
 function updateFavIndicators() {
     try {
@@ -977,9 +1003,106 @@ function createPreviewOverlay() {
     return overlay;
 }
 
+function renderPreviewDetails(overlay, displayName, code) {
+    const body = overlay.querySelector('#preview-body');
+    if (!body) return;
+
+    const norm = (s) => (s || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const targetNameKey = norm(displayName);
+    const targetCodeKey = norm((code || '').replace(':', ''));
+
+    let li = null;
+    const rows = Array.from(document.querySelectorAll('#ttsList li'));
+    for (const r of rows) {
+        const rn = norm(r.dataset.name || '');
+        const rc = norm((r.dataset.code || '').replace(':', ''));
+        if ((targetNameKey && rn === targetNameKey) || (targetCodeKey && rc === targetCodeKey)) {
+            li = r;
+            break;
+        }
+    }
+
+    let descText = li ? (li.querySelector('.item-desc')?.textContent || li.dataset.desc || '') : '';
+    let codeText = code || (li ? li.dataset.code : '') || '';
+    let infoBar = (li && li._infoBar) ? li._infoBar.cloneNode(true) : null;
+
+    const found = (typeof ttsTable !== 'undefined' && Array.isArray(ttsTable))
+        ? ttsTable.find(it => norm(it.name || '') === targetNameKey || norm((it.code || '').replace(':', '')) === targetCodeKey)
+        : null;
+
+    if (found) {
+        if (!descText) descText = found.description || '';
+        if (!codeText) codeText = found.code || '';
+    }
+
+    if (!infoBar && found) {
+        const langsArr = Array.isArray(found.languages) ? found.languages : (found.languages ? [found.languages] : []);
+        const langLabel = (codes) => {
+            if (!codes || codes.length === 0) return '';
+            const mapped = codes.map(c => {
+                if (c === '*') return 'Meertalig';
+                if (c === 'en') return 'Engels';
+                if (c === 'nl') return 'Nederlands';
+                return c;
+            });
+            return mapped.length === 2 ? mapped.join(' & ') : mapped.join(', ');
+        };
+
+        const parts = [];
+        if (found.category) parts.push(found.category);
+        if (found.type) parts.push(found.type);
+        if (found.source) parts.push(Array.isArray(found.source) ? found.source.join(', ') : String(found.source));
+        const humanLangs = langLabel(langsArr);
+        if (humanLangs) parts.push(humanLangs);
+        if (found.isAI) parts.push('AI-stem');
+        if (found.supportsAudioTags) parts.push('Ondersteunt audio tags');
+        if (found.year) parts.push(String(found.year));
+
+        if (parts.length) {
+            infoBar = document.createElement('div');
+            infoBar.className = 'item-langs';
+            parts.forEach((txt, idx) => {
+                const span = document.createElement('span');
+                span.className = 'info-part';
+                span.textContent = txt;
+                infoBar.appendChild(span);
+                if (idx < parts.length - 1) infoBar.appendChild(document.createTextNode(' • '));
+            });
+        }
+    }
+
+    const details = document.createElement('div');
+    details.className = 'preview-details';
+
+    if (infoBar && infoBar.textContent.trim()) {
+        infoBar.classList.add('preview-details__meta');
+        details.appendChild(infoBar);
+    }
+
+    if (descText) {
+        const descEl = document.createElement('p');
+        descEl.className = 'preview-details__desc';
+        descEl.textContent = descText;
+        details.appendChild(descEl);
+    }
+
+    if (codeText) {
+        const codeRow = document.createElement('div');
+        codeRow.className = 'preview-details__code-row';
+        codeRow.innerHTML = `<span>Stemnaam:</span><code class="preview-details__code"></code>`;
+        codeRow.querySelector('code').textContent = codeText;
+        details.appendChild(codeRow);
+    }
+
+    if (details.childNodes.length > 0) {
+        body.classList.add('preview-body--with-info');
+        body.appendChild(details);
+    } else {
+        body.classList.remove('preview-body--with-info');
+    }
+}
+
 function showPreview(folder, displayName, code) {
-    // Use the code from ttsTable (e.g. "adriaan:", "david:") for audio file lookup,
-    // falling back to normalized display name if code is not available
     const codeKey = code ? normalizeNameForFile(code.replace(':', '')) : normalizeNameForFile(displayName || '');
     const name = codeKey;
     const overlay = createPreviewOverlay();
@@ -996,10 +1119,7 @@ function showPreview(folder, displayName, code) {
         });
     });
 
-
     try {
-        // Use the code from ttsTable for favorites lookup, falling back to display name
-        const codeKey = code ? normalizeNameForFile(code.replace(':', '')) : normalizeNameForFile(displayName || '');
         const key = codeKey;
         const favBtn = overlay.querySelector('.preview-fav');
         const shareBtn = overlay.querySelector('.preview-share');
@@ -1014,14 +1134,22 @@ function showPreview(folder, displayName, code) {
         if (shareBtn) { shareBtn.addEventListener('click', () => { try { const url = window.favorites ? window.favorites.makeShareUrl(page, key) : (window.location.href + `?focus=${page}:${key}`); navigator.clipboard.writeText(url).then(() => { showPopup('Link gekopieerd'); }).catch(() => { showPopup('Link gekopieerd'); }); } catch (e) { } }); }
     } catch (e) { }
 
-
     const base = `${folder}/${name}`;
 
     function tryAudio(exts, i) {
-        if (i >= exts.length) { body.innerHTML = '<div class="preview-notfound">Geen voorbeeld beschikbaar.</div>'; return; }
+        if (i >= exts.length) {
+            body.innerHTML = '<div class="preview-notfound">Geen voorbeeld beschikbaar.</div>';
+            renderPreviewDetails(overlay, displayName, code);
+            return;
+        }
         const a = document.createElement('audio');
-        a.controls = true; a.preload = 'metadata';
-        a.oncanplaythrough = () => { body.innerHTML = ''; body.appendChild(a); };
+        a.controls = true;
+        a.preload = 'metadata';
+        a.oncanplaythrough = () => {
+            body.innerHTML = '';
+            body.appendChild(a);
+            renderPreviewDetails(overlay, displayName, code);
+        };
         a.onerror = () => tryAudio(exts, i + 1);
         a.src = base + exts[i];
     }
@@ -1048,12 +1176,18 @@ function attachPreviewHandlers() {
     const rows = document.querySelectorAll('#ttsList li');
     rows.forEach(r => {
         const first = r.querySelector('.item-name');
+        const playButton = r.querySelector('.compact-preview-btn');
         if (!first) return;
         const display = first.innerText.trim();
         const code = r.dataset.code || display;
         first.title = 'Klik voor voorbeeld';
         first.addEventListener('click', () => showPreview('tts', display, code));
-        previewExists('tts', display, code, (exists) => { if (exists) first.classList.add('has-preview'); });
+        previewExists('tts', display, code, (exists) => {
+            if (exists) {
+                first.classList.add('has-preview');
+                if (playButton) playButton.hidden = false;
+            }
+        });
     });
 }
 

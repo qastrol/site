@@ -305,6 +305,15 @@ function refreshTable() {
 
         const codeEl = document.createElement('div'); codeEl.className = 'item-code'; codeEl.textContent = item.code || '';
         const actions = document.createElement('div'); actions.className = 'item-actions';
+        const previewBtn = document.createElement('button');
+        previewBtn.type = 'button';
+        previewBtn.className = 'compact-preview-btn';
+        previewBtn.title = 'Voorbeeld afspelen';
+        previewBtn.setAttribute('aria-label', `Speel voorbeeld van ${item.name || 'sound effect'} af`);
+        previewBtn.hidden = true;
+        previewBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
+        previewBtn.addEventListener('click', () => playCompactPreview(item.name, item.code));
+        actions.appendChild(previewBtn);
         const btn = document.createElement('button'); btn.className = 'copy-code'; btn.textContent = 'Kopieer'; btn.addEventListener('click', function () { copyToClipboard(this, 'Geluidsnaam'); });
         actions.appendChild(btn);
         meta.appendChild(codeEl);
@@ -645,6 +654,15 @@ function renderSoundEffectsTable() {
         const meta = document.createElement('div'); meta.className = 'item-meta';
         const codeEl = document.createElement('div'); codeEl.className = 'item-code'; codeEl.textContent = item.code || '';
         const actions = document.createElement('div'); actions.className = 'item-actions';
+        const previewBtn = document.createElement('button');
+        previewBtn.type = 'button';
+        previewBtn.className = 'compact-preview-btn';
+        previewBtn.title = 'Voorbeeld afspelen';
+        previewBtn.setAttribute('aria-label', `Speel voorbeeld van ${item.name || 'sound effect'} af`);
+        previewBtn.hidden = true;
+        previewBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
+        previewBtn.addEventListener('click', () => playCompactPreview(item.name, item.code));
+        actions.appendChild(previewBtn);
         const btn = document.createElement('button'); btn.className = 'copy-code'; btn.textContent = 'Kopieer'; btn.addEventListener('click', function () { copyToClipboard(this, 'Geluidsnaam'); });
         actions.appendChild(btn);
         meta.appendChild(codeEl);
@@ -668,7 +686,6 @@ document.addEventListener("DOMContentLoaded", function () {
     renderSoundEffectsTable();
     buildCategoryFilters();
     buildYearFilters();
-
 
     try {
         const favEl = document.getElementById('filterFavorites');
@@ -808,6 +825,44 @@ function normalizeNameForFile(text) {
     return (text || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
 }
 
+let compactPreviewAudio;
+
+function playCompactPreview(displayName, code) {
+    const key = normalizeNameForFile(code || displayName);
+    const mappedSources = window.soundeffectsLinks && Array.isArray(window.soundeffectsLinks[key])
+        ? window.soundeffectsLinks[key]
+        : [];
+    const sources = mappedSources.length
+        ? [mappedSources[0]]
+        : [`soundeffects/${key}.mp3`, `soundeffects/${key}.ogg`];
+
+    if (!compactPreviewAudio) compactPreviewAudio = new Audio();
+    compactPreviewAudio.pause();
+    compactPreviewAudio.currentTime = 0;
+
+    let sourceIndex = 0;
+    const tryNextSource = () => {
+        if (sourceIndex >= sources.length) {
+            compactPreviewAudio.onerror = null;
+            console.error(`Kon preview-audio voor "${displayName}" niet afspelen.`);
+            return;
+        }
+
+        compactPreviewAudio.onerror = () => {
+            sourceIndex += 1;
+            tryNextSource();
+        };
+        compactPreviewAudio.src = sources[sourceIndex];
+        compactPreviewAudio.load();
+        const playback = compactPreviewAudio.play();
+        if (playback && typeof playback.catch === 'function') {
+            playback.catch(error => console.error('Preview-audio afspelen mislukt:', error));
+        }
+    };
+
+    tryNextSource();
+}
+
 function createPreviewOverlay() {
     const overlay = document.createElement('div');
     overlay.className = 'preview-overlay';
@@ -839,6 +894,102 @@ function createPreviewOverlay() {
     return overlay;
 }
 
+function renderPreviewDetails(overlay, code, displayName) {
+    const body = overlay.querySelector('#preview-body');
+    if (!body) return;
+
+    const norm = (s) => (s || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const targetKey = norm(code || displayName);
+
+    let li = null;
+    const rows = Array.from(document.querySelectorAll('#alertList li'));
+    for (const r of rows) {
+        const rk = norm(r.dataset.code || r.dataset.name || '');
+        if (rk && rk === targetKey) { li = r; break; }
+    }
+
+    let descHtml = li ? (li.dataset.desc || '') : '';
+    let codeText = code || (li ? li.dataset.code : '') || '';
+    let infoBar = (li && li._infoBar) ? li._infoBar.cloneNode(true) : null;
+
+    const found = (typeof alertsTable !== 'undefined' && Array.isArray(alertsTable))
+        ? alertsTable.find(it => norm(it.code || it.name || '') === targetKey)
+        : null;
+
+    if (found) {
+        if (!descHtml) descHtml = found.description || '';
+        if (!codeText) codeText = found.code || '';
+    }
+
+    if (!infoBar && found) {
+        let cats = [];
+        if (Array.isArray(found.categories)) cats = found.categories.map(String);
+        else if (found.categories && typeof found.categories === 'string') cats = found.categories.split(',').map(s => s.trim()).filter(Boolean);
+        else if (Array.isArray(found.category)) cats = found.category.map(String);
+        else if (found.category && typeof found.category === 'string') cats = found.category.split(',').map(s => s.trim()).filter(Boolean);
+        if (cats.length) cats.sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' }));
+
+        let types = [];
+        if (Array.isArray(found.types)) types = found.types.map(String);
+        else if (found.types && typeof found.types === 'string') types = found.types.split(',').map(s => s.trim()).filter(Boolean);
+        else if (Array.isArray(found.type)) types = found.type.map(String);
+        else if (found.type && typeof found.type === 'string') types = found.type.split(',').map(s => s.trim()).filter(Boolean);
+        if (types.length) types.sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' }));
+
+        const rawYear = String(found.year ?? '').trim();
+        let yearBucket = '2024 of eerder';
+        if (rawYear === '2026') yearBucket = '2026';
+        else if (rawYear === '2025') yearBucket = '2025';
+
+        const parts = [];
+        if (types.length) parts.push(types.join(', '));
+        if (cats.length) parts.push(cats.join(', '));
+        parts.push(yearBucket);
+
+        if (parts.length) {
+            infoBar = document.createElement('div');
+            infoBar.className = 'item-langs';
+            parts.forEach((txt, idx) => {
+                const span = document.createElement('span');
+                span.className = 'info-part';
+                span.textContent = txt;
+                infoBar.appendChild(span);
+                if (idx < parts.length - 1) infoBar.appendChild(document.createTextNode(' • '));
+            });
+        }
+    }
+
+    const details = document.createElement('div');
+    details.className = 'preview-details';
+
+    if (infoBar && infoBar.textContent.trim()) {
+        infoBar.classList.add('preview-details__meta');
+        details.appendChild(infoBar);
+    }
+
+    if (descHtml) {
+        const descEl = document.createElement('div');
+        descEl.className = 'preview-details__desc';
+        descEl.innerHTML = descHtml;
+        details.appendChild(descEl);
+    }
+
+    if (codeText) {
+        const codeRow = document.createElement('div');
+        codeRow.className = 'preview-details__code-row';
+        codeRow.innerHTML = `<span>Alertcode:</span><code class="preview-details__code"></code>`;
+        codeRow.querySelector('code').textContent = codeText;
+        details.appendChild(codeRow);
+    }
+
+    if (details.childNodes.length > 0) {
+        body.classList.add('preview-body--with-info');
+        body.appendChild(details);
+    } else {
+        body.classList.remove('preview-body--with-info');
+    }
+}
+
 function showPreview(folder, displayName, code) {
     const name = normalizeNameForFile(code || displayName);
     const overlay = createPreviewOverlay();
@@ -858,59 +1009,53 @@ function showPreview(folder, displayName, code) {
     const base = `${folder}/${name}`;
     const popup = overlay._previewPopup;
 
+    const attachFavAndShare = (key) => {
+        try {
+            const favBtn = overlay.querySelector('.preview-fav');
+            const shareBtn = overlay.querySelector('.preview-share');
+            const page = 'soundeffects';
+            const updateFavUi = () => { if (!favBtn) return; const isFav = window.favorites && window.favorites.isFav(page, key); favBtn.textContent = isFav ? '★' : '☆'; };
+            const showPopup = (msg) => { try { if (!popup) return; popup.textContent = msg; popup.style.display = 'block'; popup.style.opacity = '1'; setTimeout(() => { popup.style.transition = 'opacity 0.25s ease'; popup.style.opacity = '0'; }, 1200); setTimeout(() => { try { popup.style.display = 'none'; } catch (e) { } }, 1450); } catch (e) { } };
+            if (favBtn) { favBtn.addEventListener('click', () => { try { const added = window.favorites.toggle(page, key); updateFavUi(); showPopup(added ? 'Favoriet toegevoegd' : 'Favoriet verwijderd'); } catch (e) { } }); updateFavUi(); }
+            if (shareBtn) { shareBtn.addEventListener('click', () => { try { const url = window.favorites ? window.favorites.makeShareUrl(page, key) : (window.location.href + `?focus=${page}:${key}`); navigator.clipboard.writeText(url).then(() => { showPopup('Link gekopieerd'); }).catch(() => { showPopup('Link gekopieerd'); }); } catch (e) { } }); }
+        } catch (e) { }
+    };
 
-    try {
-        const key = normalizeNameForFile(code || displayName);
-        if (window && window.soundeffectsLinks && Array.isArray(window.soundeffectsLinks[key]) && window.soundeffectsLinks[key].length > 0) {
-            body.innerHTML = '';
-            const audioPath = window.soundeffectsLinks[key][0];
-            const a = document.createElement('audio');
-            a.controls = true; a.preload = 'metadata';
-            a.src = audioPath;
-            body.appendChild(a);
-
-            try {
-                const favBtn = overlay.querySelector('.preview-fav');
-                const shareBtn = overlay.querySelector('.preview-share');
-                const page = 'soundeffects';
-                const updateFavUi = () => { if (!favBtn) return; const isFav = window.favorites && window.favorites.isFav(page, key); favBtn.textContent = isFav ? '★' : '☆'; };
-
-                const showPopup = (msg) => { try { if (!popup) return; popup.textContent = msg; popup.style.display = 'block'; popup.style.opacity = '1'; setTimeout(() => { popup.style.transition = 'opacity 0.25s ease'; popup.style.opacity = '0'; }, 1200); setTimeout(() => { try { popup.style.display = 'none'; } catch (e) { } }, 1450); } catch (e) { } };
-                if (favBtn) { favBtn.addEventListener('click', () => { try { const added = window.favorites.toggle(page, key); updateFavUi(); showPopup(added ? 'Favoriet toegevoegd' : 'Favoriet verwijderd'); } catch (e) { } }); updateFavUi(); }
-                if (shareBtn) { shareBtn.addEventListener('click', () => { try { const url = window.favorites ? window.favorites.makeShareUrl(page, key) : (window.location.href + `?focus=${page}:${key}`); navigator.clipboard.writeText(url).then(() => { showPopup('Link gekopieerd'); }).catch(() => { showPopup('Link gekopieerd'); }); } catch (e) { } }); }
-            } catch (e) { }
-            return;
-        }
-    } catch (e) {
-
+    const key = normalizeNameForFile(code || displayName);
+    if (window && window.soundeffectsLinks && Array.isArray(window.soundeffectsLinks[key]) && window.soundeffectsLinks[key].length > 0) {
+        body.innerHTML = '';
+        const a = document.createElement('audio');
+        a.controls = true;
+        a.preload = 'metadata';
+        a.src = window.soundeffectsLinks[key][0];
+        body.appendChild(a);
+        renderPreviewDetails(overlay, displayName, code);
+        attachFavAndShare(key);
+        return;
     }
-
 
     const exts = ['.mp3', '.ogg'];
     let i = 0;
     function tryAudioExt() {
-        if (i >= exts.length) { body.innerHTML = '<div class="preview-notfound">Geen voorbeeld beschikbaar.</div>'; return; }
+        if (i >= exts.length) {
+            body.innerHTML = '<div class="preview-notfound">Geen voorbeeld beschikbaar.</div>';
+            renderPreviewDetails(overlay, displayName, code);
+            return;
+        }
         const a = document.createElement('audio');
-        a.controls = true; a.preload = 'metadata';
-        a.oncanplaythrough = () => { body.innerHTML = ''; body.appendChild(a); };
+        a.controls = true;
+        a.preload = 'metadata';
+        a.oncanplaythrough = () => {
+            body.innerHTML = '';
+            body.appendChild(a);
+            renderPreviewDetails(overlay, displayName, code);
+        };
         a.onerror = () => { i++; tryAudioExt(); };
         a.src = base + exts[i];
     }
 
     tryAudioExt();
-
-
-    try {
-        const key = normalizeNameForFile(displayName);
-        const favBtn = overlay.querySelector('.preview-fav');
-        const shareBtn = overlay.querySelector('.preview-share');
-        const page = 'soundeffects';
-        const updateFavUi = () => { if (!favBtn) return; const isFav = window.favorites && window.favorites.isFav(page, key); favBtn.textContent = isFav ? '★' : '☆'; };
-
-        const showPopup = (msg) => { try { if (!popup) return; popup.textContent = msg; popup.style.display = 'block'; popup.style.opacity = '1'; setTimeout(() => { popup.style.transition = 'opacity 0.25s ease'; popup.style.opacity = '0'; }, 1200); setTimeout(() => { try { popup.style.display = 'none'; } catch (e) { } }, 1450); } catch (e) { } };
-        if (favBtn) { favBtn.addEventListener('click', () => { try { const added = window.favorites.toggle(page, key); updateFavUi(); showPopup(added ? 'Favoriet toegevoegd' : 'Favoriet verwijderd'); } catch (e) { } }); updateFavUi(); }
-        if (shareBtn) { shareBtn.addEventListener('click', () => { try { const url = window.favorites ? window.favorites.makeShareUrl(page, key) : (window.location.href + `?focus=${page}:${key}`); navigator.clipboard.writeText(url).then(() => { showPopup('Link gekopieerd'); }).catch(() => { showPopup('Link gekopieerd'); }); } catch (e) { } }); }
-    } catch (e) { }
+    attachFavAndShare(normalizeNameForFile(displayName));
 }
 
 
@@ -949,6 +1094,7 @@ function attachPreviewHandlers() {
     const rows = document.querySelectorAll('#soundEffectsList li');
     rows.forEach(r => {
         const first = r.querySelector('.item-name');
+        const playButton = r.querySelector('.compact-preview-btn');
         if (!first) return;
         const li = first.closest && first.closest('li');
 
@@ -961,6 +1107,7 @@ function attachPreviewHandlers() {
             if (window && window.soundeffectsLinks && Array.isArray(window.soundeffectsLinks[key]) && window.soundeffectsLinks[key].length > 0) {
 
                 first.classList.add('has-preview');
+                if (playButton) playButton.hidden = false;
                 first.addEventListener('click', () => showPreview('soundeffects', display, code));
                 return;
             }
@@ -971,7 +1118,10 @@ function attachPreviewHandlers() {
 
         first.addEventListener('click', () => showPreview('soundeffects', display, code));
         previewExists('soundeffects', code, (exists) => {
-            if (exists) first.classList.add('has-preview');
+            if (exists) {
+                first.classList.add('has-preview');
+                if (playButton) playButton.hidden = false;
+            }
         });
     });
 

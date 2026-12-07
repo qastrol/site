@@ -629,6 +629,102 @@ function createPreviewOverlay() {
 
 
 
+function renderPreviewDetails(overlay, code, displayName) {
+    const body = overlay.querySelector('#preview-body');
+    if (!body) return;
+
+    const norm = (s) => (s || '').toString().replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const targetKey = norm(code || displayName);
+
+    let li = null;
+    const rows = Array.from(document.querySelectorAll('#alertList li'));
+    for (const r of rows) {
+        const rk = norm(r.dataset.code || r.dataset.name || '');
+        if (rk && rk === targetKey) { li = r; break; }
+    }
+
+    let descHtml = li ? (li.dataset.desc || '') : '';
+    let codeText = code || (li ? li.dataset.code : '') || '';
+    let infoBar = (li && li._infoBar) ? li._infoBar.cloneNode(true) : null;
+
+    const found = (typeof alertsTable !== 'undefined' && Array.isArray(alertsTable))
+        ? alertsTable.find(it => norm(it.code || it.name || '') === targetKey)
+        : null;
+
+    if (found) {
+        if (!descHtml) descHtml = found.description || '';
+        if (!codeText) codeText = found.code || '';
+    }
+
+    if (!infoBar && found) {
+        let cats = [];
+        if (Array.isArray(found.categories)) cats = found.categories.map(String);
+        else if (found.categories && typeof found.categories === 'string') cats = found.categories.split(',').map(s => s.trim()).filter(Boolean);
+        else if (Array.isArray(found.category)) cats = found.category.map(String);
+        else if (found.category && typeof found.category === 'string') cats = found.category.split(',').map(s => s.trim()).filter(Boolean);
+        if (cats.length) cats.sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' }));
+
+        let types = [];
+        if (Array.isArray(found.types)) types = found.types.map(String);
+        else if (found.types && typeof found.types === 'string') types = found.types.split(',').map(s => s.trim()).filter(Boolean);
+        else if (Array.isArray(found.type)) types = found.type.map(String);
+        else if (found.type && typeof found.type === 'string') types = found.type.split(',').map(s => s.trim()).filter(Boolean);
+        if (types.length) types.sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' }));
+
+        const rawYear = String(found.year ?? '').trim();
+        let yearBucket = '2024 of eerder';
+        if (rawYear === '2026') yearBucket = '2026';
+        else if (rawYear === '2025') yearBucket = '2025';
+
+        const parts = [];
+        if (types.length) parts.push(types.join(', '));
+        if (cats.length) parts.push(cats.join(', '));
+        parts.push(yearBucket);
+
+        if (parts.length) {
+            infoBar = document.createElement('div');
+            infoBar.className = 'item-langs';
+            parts.forEach((txt, idx) => {
+                const span = document.createElement('span');
+                span.className = 'info-part';
+                span.textContent = txt;
+                infoBar.appendChild(span);
+                if (idx < parts.length - 1) infoBar.appendChild(document.createTextNode(' • '));
+            });
+        }
+    }
+
+    const details = document.createElement('div');
+    details.className = 'preview-details';
+
+    if (infoBar && infoBar.textContent.trim()) {
+        infoBar.classList.add('preview-details__meta');
+        details.appendChild(infoBar);
+    }
+
+    if (descHtml) {
+        const descEl = document.createElement('div');
+        descEl.className = 'preview-details__desc';
+        descEl.innerHTML = descHtml;
+        details.appendChild(descEl);
+    }
+
+    if (codeText) {
+        const codeRow = document.createElement('div');
+        codeRow.className = 'preview-details__code-row';
+        codeRow.innerHTML = `<span>Alertcode:</span><code class="preview-details__code"></code>`;
+        codeRow.querySelector('code').textContent = codeText;
+        details.appendChild(codeRow);
+    }
+
+    if (details.childNodes.length > 0) {
+        body.classList.add('preview-body--with-info');
+        body.appendChild(details);
+    } else {
+        body.classList.remove('preview-body--with-info');
+    }
+}
+
 function showPreview(folder, codeOrDisplay, displayName) {
     let code = undefined;
     let display = undefined;
@@ -652,7 +748,6 @@ function showPreview(folder, codeOrDisplay, displayName) {
             setTimeout(() => copyBtn.textContent = 'Kopieer alertcode', 1200);
         });
     });
-
 
     try {
         const favBtn = overlay.querySelector('.preview-fav');
@@ -694,9 +789,6 @@ function showPreview(folder, codeOrDisplay, displayName) {
         }
     } catch (e) { /* ignore */ }
 
-
-
-
     try {
         const tryNames = [];
         if (code) tryNames.push(normalizeNameForFile(code));
@@ -727,15 +819,15 @@ function showPreview(folder, codeOrDisplay, displayName) {
                         a.src = chosen;
                         body.appendChild(a);
                     }
+                    renderPreviewDetails(overlay, code, display);
                     return;
                 }
             }
         }
-    } catch (e) {
-
-    }
+    } catch (e) { }
 
     body.innerHTML = '<div class="preview-notfound">Geen voorbeeld beschikbaar.</div>';
+    renderPreviewDetails(overlay, code, display);
 }
 
 function scrollAndHighlightByKey(key) {
