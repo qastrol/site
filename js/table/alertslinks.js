@@ -152,6 +152,9 @@ const alertsLinks = {
   "djkibbeling": [
     "alerts/djkibbeling.mp4"
   ],
+  "djyolotanker": [
+    "alerts/djyolotanker.webm"
+  ],
   "dominoday": [
     "alerts/dominoday.mp4"
   ],
@@ -166,6 +169,9 @@ const alertsLinks = {
   ],
   "eddywally": [
     "alerts/eddywally.webm"
+  ],
+  "ek": [
+    "alerts/ek.webm"
   ],
   "emergencymeeting": [
     "alerts/emergencymeeting.webm"
@@ -599,6 +605,9 @@ const alertsLinks = {
   "tongo": [
     "alerts/tongo.webm"
   ],
+  "trailer": [
+    "alerts/trailer.webm"
+  ],
   "tremblingfingers": [
     "alerts/tremblingfingers.webm"
   ],
@@ -693,8 +702,7 @@ const alertsLinks = {
     "alerts/wwe.mp4"
   ],
   "xbox": [
-    "alerts/xbox.mp4",
-    "alerts/xbox.webm"
+    "alerts/xbox.mp4"
   ],
   "youtube": [
     "alerts/youtube.mp4"
