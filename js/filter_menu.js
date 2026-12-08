@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     const MOBILE_BREAKPOINT = 900;
 
-    // --- 1. URL & FILTER SYNC LOGICA ---
+    // --- 1. URL-FILTERS LADEN EN DEELLINKS MAKEN ---
     function getFiltersFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const state = {};
@@ -12,10 +12,10 @@ document.addEventListener('DOMContentLoaded', function () {
         return state;
     }
 
-    function updateUrlFromFilters() {
+    function buildShareUrlFromFilters() {
         const params = new URLSearchParams();
         const panel = document.getElementById('filterPanel');
-        if (!panel) return;
+        if (!panel) return window.location.href;
 
         // Verzamel alle aangevinkte checkboxes en actieve inputs
         const inputs = panel.querySelectorAll('input[type="checkbox"]:checked, input[type="text"], input[type="number"]');
@@ -28,8 +28,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        const newRelativePathQuery = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
-        history.replaceState(null, '', newRelativePathQuery);
+        const url = new URL(window.location.href);
+        url.search = params.toString();
+        return url.toString();
     }
 
     function applyUrlToFilters() {
@@ -49,12 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (target.type === 'checkbox') {
                         if (!target.checked) {
                             target.checked = true;
-                            target.dispatchEvent(new Event('change')); // Trigger event zodat de tabel filtert
+                            target.dispatchEvent(new Event('change', { bubbles: true })); // Werk tabel en laatstgebruikte filters bij
                         }
                         applied = true;
                     } else if (target.type === 'text' || target.type === 'number') {
                         target.value = val;
-                        target.dispatchEvent(new Event('input'));
+                        target.dispatchEvent(new Event('input', { bubbles: true }));
                         applied = true;
                     }
                 }
@@ -68,35 +69,38 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Luister naar wijzigingen in het filterpanel om de URL live bij te werken
-    const panel = document.getElementById('filterPanel');
-    if (panel) {
-        panel.addEventListener('change', () => {
-            updateUrlFromFilters();
-        });
-        panel.addEventListener('input', () => {
-            updateUrlFromFilters();
-        });
-    }
-
-    // Geef de DOM even de tijd om de dynamische filters (zoals tts_table) in te laden, pas dan de URL toe
-    setTimeout(applyUrlToFilters, 250);
+    // Shared filter URLs apply on navigation; a reload should use the saved-filter prompt instead.
+    const navigationEntries = window.performance && typeof window.performance.getEntriesByType === 'function'
+        ? window.performance.getEntriesByType('navigation')
+        : [];
+    const isReload = navigationEntries.length > 0 && navigationEntries[0].type === 'reload';
+    if (!isReload) setTimeout(applyUrlToFilters, 250);
 
     // --- 2. DEELKNOP VOOR HUIDIGE FILTERS ---
     function addShareButton() {
+        const filterPanel = document.querySelector('.sidebar.filter-panel');
+        if (!filterPanel || document.getElementById('shareFiltersBtn')) return;
+        const isCompactMenuPage = document.body.classList.contains('alerts-page') ||
+            document.body.classList.contains('tts-page') ||
+            document.body.classList.contains('soundeffects-page');
         const controlsRow = document.querySelector('.controls-row');
-        if (!controlsRow || document.getElementById('shareFiltersBtn')) return;
+        if (!isCompactMenuPage && !controlsRow) return;
 
         const shareBtn = document.createElement('button');
         shareBtn.id = 'shareFiltersBtn';
         shareBtn.type = 'button';
-        shareBtn.className = 'btn-muted';
-        shareBtn.style.marginLeft = 'auto';
-        shareBtn.innerHTML = '🔗 <span class="btn-label">Deel filters</span>';
+        shareBtn.className = isCompactMenuPage ? 'btn-muted filter-share-btn' : 'btn-muted';
+        if (isCompactMenuPage) {
+            shareBtn.title = 'Deel filters';
+            shareBtn.setAttribute('aria-label', 'Deel filters');
+            shareBtn.innerHTML = '<i class="fas fa-share-alt" aria-hidden="true"></i>';
+        } else {
+            shareBtn.style.marginLeft = 'auto';
+            shareBtn.innerHTML = '🔗 <span class="btn-label">Deel filters</span>';
+        }
         
         shareBtn.addEventListener('click', () => {
-            updateUrlFromFilters();
-            const currentUrl = window.location.href;
+            const currentUrl = buildShareUrlFromFilters();
             navigator.clipboard.writeText(currentUrl).then(() => {
                 if (typeof showCopyToast === 'function') {
                     showCopyToast('Filterlink gekopieerd!');
@@ -106,13 +110,36 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
-        controlsRow.appendChild(shareBtn);
+        if (isCompactMenuPage) {
+            const header = filterPanel.querySelector('.filter-panel-header');
+            const toggle = header && header.querySelector('.filter-toggle');
+            if (header) header.insertBefore(shareBtn, toggle);
+            else filterPanel.insertBefore(shareBtn, filterPanel.firstChild);
+        } else {
+            controlsRow.appendChild(shareBtn);
+        }
     }
     addShareButton();
 
     // --- 3. BESTAANDE PANEL SETUP ---
     function setupPanel(panelObj) {
         const toggle = document.querySelector('.filter-toggle');
+        const desktopCollapsible = document.body.classList.contains('alerts-page') ||
+            document.body.classList.contains('tts-page') ||
+            document.body.classList.contains('soundeffects-page');
+        let desktopCollapsed = false;
+
+        function updateToggle() {
+            if (!toggle || !desktopCollapsible) return;
+            const collapsed = window.innerWidth <= MOBILE_BREAKPOINT
+                ? panelObj.classList.contains('collapsed')
+                : desktopCollapsed;
+            toggle.setAttribute('aria-expanded', String(!collapsed));
+            toggle.setAttribute('aria-label', collapsed ? 'Filters tonen' : 'Filters inklappen');
+            toggle.title = collapsed ? 'Filters tonen' : 'Filters inklappen';
+            const icon = toggle.querySelector('i');
+            if (icon) icon.className = collapsed ? 'fas fa-chevron-right' : 'fas fa-chevron-left';
+        }
 
         function applyInitial() {
             const overlay = document.getElementById('mobileFilterOverlay');
@@ -121,10 +148,14 @@ document.addEventListener('DOMContentLoaded', function () {
             if (window.innerWidth <= MOBILE_BREAKPOINT) {
                 panelObj.classList.add('collapsed');
                 if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            } else if (desktopCollapsible) {
+                panelObj.classList.toggle('collapsed', desktopCollapsed);
+                if (toggle) toggle.setAttribute('aria-expanded', String(!desktopCollapsed));
             } else {
                 panelObj.classList.remove('collapsed');
                 if (toggle) toggle.setAttribute('aria-expanded', 'true');
             }
+            updateToggle();
         }
 
         if (toggle) {
@@ -137,6 +168,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     panelObj.classList.remove('collapsed');
                     toggle.setAttribute('aria-expanded', 'true');
                 }
+                if (desktopCollapsible && window.innerWidth > MOBILE_BREAKPOINT) {
+                    desktopCollapsed = panelObj.classList.contains('collapsed');
+                }
+                updateToggle();
             });
         }
 
@@ -272,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('.mobile-filter-open').forEach(btn => {
         btn.addEventListener('click', () => {
+            if (window.innerWidth > MOBILE_BREAKPOINT) return;
             const panelTarget = document.querySelector('.sidebar.filter-panel');
             if (!panelTarget) return;
             openOverlay(panelTarget);

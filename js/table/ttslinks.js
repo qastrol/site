@@ -3,6 +3,9 @@ const ttsLinks = {
   "adriaan": [
     "tts/adriaan.mp3"
   ],
+  "asmr": [
+    "tts/asmr.mp3"
+  ],
   "bassie": [
     "tts/bassie.mp3"
   ],
@@ -20,6 +23,9 @@ const ttsLinks = {
   ],
   "canvas": [
     "tts/canvas.mp3"
+  ],
+  "dekker": [
+    "tts/dekker.mp3"
   ],
   "deleeuw": [
     "tts/deleeuw.mp3"
@@ -48,6 +54,9 @@ const ttsLinks = {
   "gordon": [
     "tts/gordon.mp3"
   ],
+  "hema": [
+    "tts/hema.mp3"
+  ],
   "hoogendoorn": [
     "tts/hoogendoorn.mp3"
   ],
@@ -63,8 +72,14 @@ const ttsLinks = {
   "joling": [
     "tts/joling.mp3"
   ],
+  "jp": [
+    "tts/jp.mp3"
+  ],
   "karbonkel": [
     "tts/karbonkel.mp3"
+  ],
+  "keijzer": [
+    "tts/keijzer.mp3"
   ],
   "kersseboom": [
     "tts/kersseboom.mp3"
@@ -84,6 +99,9 @@ const ttsLinks = {
   "lubach": [
     "tts/lubach.mp3"
   ],
+  "lucille": [
+    "tts/lucille.mp3"
+  ],
   "maxima": [
     "tts/maxima.mp3"
   ],
@@ -102,8 +120,20 @@ const ttsLinks = {
   "ns": [
     "tts/ns.mp3"
   ],
+  "octo": [
+    "tts/octo.mp3"
+  ],
   "philippe": [
     "tts/philippe.mp3"
+  ],
+  "pino": [
+    "tts/pino.mp3"
+  ],
+  "plankton": [
+    "tts/plankton.mp3"
+  ],
+  "plop": [
+    "tts/plop.mp3"
   ],
   "qastrol": [
     "tts/qastrol.mp3"
@@ -156,6 +186,9 @@ const ttsLinks = {
   "vanderzandt": [
     "tts/vanderzandt.mp3"
   ],
+  "vanduin": [
+    "tts/vanduin.mp3"
+  ],
   "vanroosmalen": [
     "tts/vanroosmalen.mp3"
   ],
@@ -170,6 +203,9 @@ const ttsLinks = {
   ],
   "waes": [
     "tts/waes.mp3"
+  ],
+  "werner": [
+    "tts/werner.mp3"
   ],
   "westrik": [
     "tts/westrik.mp3"

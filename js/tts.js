@@ -76,10 +76,33 @@ function renderTtsTable() {
 
         const left = document.createElement('div');
         left.className = 'item-listing__left';
+        const langsArr = Array.isArray(item.languages) ? item.languages : (item.languages ? [item.languages] : []);
         const name = document.createElement('div');
         name.className = 'item-name';
         name.style.cursor = 'pointer';
         const nameText = document.createElement('span'); nameText.className = 'item-name-text'; nameText.textContent = item.name || ''; name.appendChild(nameText);
+        let languageFlag = null;
+        if (langsArr.length === 1 && langsArr[0] === 'nl') {
+            languageFlag = {
+                svg: '<svg viewBox="0 0 3 2" width="20" height="13.33" xmlns="http://www.w3.org/2000/svg"><rect width="3" height="2" fill="#21468B"/><rect width="3" height=".667" fill="#AE1C28"/><rect y=".667" width="3" height=".666" fill="#FFF"/></svg>',
+                label: 'Nederlandstalige stem'
+            };
+        } else if (langsArr.length === 1 && langsArr[0] === 'en') {
+            languageFlag = {
+                svg: '<svg viewBox="0 0 60 30" width="20" height="10" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="30" fill="#012169"/><path d="M0 0 60 30M60 0 0 30" stroke="#FFF" stroke-width="6"/><path d="M0 0 60 30M60 0 0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#FFF" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+                label: 'Engelstalige stem'
+            };
+        }
+        if (languageFlag) {
+            name.classList.add('has-language-flag');
+            const flag = document.createElement('span');
+            flag.className = 'tts-language-flag';
+            flag.innerHTML = languageFlag.svg;
+            flag.title = languageFlag.label;
+            flag.setAttribute('role', 'img');
+            flag.setAttribute('aria-label', languageFlag.label);
+            name.appendChild(flag);
+        }
         const starEl = document.createElement('span'); starEl.className = 'fav-indicator';
         try {
             const key = normalizeNameForFile(item.name || '');
@@ -113,7 +136,6 @@ function renderTtsTable() {
 
         const info = document.createElement('div');
         info.className = 'item-langs';
-        const langsArr = Array.isArray(item.languages) ? item.languages : (item.languages ? [item.languages] : []);
         const langLabel = (codes) => {
             if (!codes || codes.length === 0) return '';
             const mapped = codes.map(c => {
@@ -220,6 +242,9 @@ function renderTtsTable() {
         li.dataset.year = (item.year != null) ? String(item.year) : '';
 
         li.dataset.code = (item.code || '').toString();
+        const previewKey = normalizeNameForFile((item.code || item.name || '').replace(':', ''));
+        const previewFiles = window.ttsLinks && window.ttsLinks[previewKey];
+        li.dataset.hasPreview = Array.isArray(previewFiles) && previewFiles.length > 0 ? '1' : '0';
 
         list.appendChild(li);
 
@@ -310,82 +335,64 @@ function updateRowCount() {
     }
 }
 
-
-function searchTable() {
-    const input = document.getElementById("searchInput");
-    const filter = (input ? input.value : '').toLowerCase();
-    const rows = Array.from(document.querySelectorAll('#ttsList li'));
-
-
-    const checkedCategoryInputs = Array.from(document.querySelectorAll('#categoryFilters input[data-type="category"]:checked'));
-    const checkedCats = checkedCategoryInputs.map(cb => cb.value);
-    const checkedSourceInputs = Array.from(document.querySelectorAll('#sourceFilters input[data-type="source"]:checked'));
-    const checkedSources = checkedSourceInputs.map(cb => cb.value);
-    const aiCheckbox = document.querySelector('#filterAI');
-    const normalCheckbox = document.querySelector('#filterNormal');
-    const aiChecked = aiCheckbox ? aiCheckbox.checked : false;
-    const normalChecked = normalCheckbox ? normalCheckbox.checked : false;
-    const checkedLangInputs = Array.from(document.querySelectorAll('#languageFilters input[data-type="lang"]:checked'));
-    const checkedLangs = checkedLangInputs.map(cb => cb.value);
-
-    const checkedGenderInputs = Array.from(document.querySelectorAll('#genderFilters input[data-type="gender"]:checked'));
-    const checkedGenders = checkedGenderInputs.map(cb => cb.value);
-
-    const checkedYearInputs = Array.from(document.querySelectorAll('#yearFilters input[data-type="year"]:checked'));
-    const checkedYears = checkedYearInputs.map(cb => cb.value);
-
-
-    rows.forEach(row => {
-        const text = row.innerText || '';
-        const textMatch = !filter || text.toLowerCase().indexOf(filter) > -1;
-
-
-        const categoryText = row.dataset.category || '';
-        let categoryMatch = true;
-        if (checkedCats.length > 0) categoryMatch = checkedCats.indexOf(categoryText) !== -1;
-
-
-        const rowSourceValues = (row.dataset.source || '').split('|').map(s => s.trim()).filter(Boolean);
-        let sourceMatch = true;
-        if (checkedSources.length > 0) {
-            sourceMatch = checkedSources.some(cs => rowSourceValues.indexOf(cs) !== -1);
-        }
-
-
-        let aiMatch = true;
-        if (aiChecked || normalChecked) {
-            if (aiChecked && !normalChecked) aiMatch = row.dataset.isai === '1';
-            else if (!aiChecked && normalChecked) aiMatch = row.dataset.isai !== '1';
-            else aiMatch = true;
-        }
-
-
-        let langMatch = true;
-        if (checkedLangs.length > 0) {
-            const rowLangs = (row.dataset.languages || '').split(',').map(s => s.trim()).filter(Boolean);
-            if (rowLangs.indexOf('*') !== -1) langMatch = true;
-            else langMatch = checkedLangs.some(l => rowLangs.indexOf(l) !== -1);
-        }
-
-
-        let genderMatch = true;
-        if (checkedGenders.length > 0) {
-            const rowGender = (row.dataset.gender || '').trim();
-            genderMatch = checkedGenders.indexOf(rowGender) !== -1;
-        }
-
-// In searchTable() en computeFilterCounts():
-let yearMatch = true;
-if (checkedYears.length > 0) {
-    const y = (row.dataset.year || '').trim();
-    let bucket = '2024_or_earlier';
-    if (y === '2026') bucket = '2026';
-    else if (y === '2025') bucket = '2025';
-    yearMatch = checkedYears.indexOf(bucket) !== -1;
+function getTtsFilterState() {
+    const hasPreview = document.getElementById('filterHasPreview');
+    const noPreview = document.getElementById('filterNoPreview');
+    return {
+        search: (document.getElementById('searchInput')?.value || '').toLowerCase(),
+        categories: Array.from(document.querySelectorAll('#categoryFilters input[data-type="category"]:checked')).map(cb => cb.value),
+        sources: Array.from(document.querySelectorAll('#sourceFilters input[data-type="source"]:checked')).map(cb => cb.value),
+        ai: !!(document.getElementById('filterAI') && document.getElementById('filterAI').checked),
+        normal: !!(document.getElementById('filterNormal') && document.getElementById('filterNormal').checked),
+        languages: Array.from(document.querySelectorAll('#languageFilters input[data-type="lang"]:checked')).map(cb => cb.value),
+        genders: Array.from(document.querySelectorAll('#genderFilters input[data-type="gender"]:checked')).map(cb => cb.value),
+        years: Array.from(document.querySelectorAll('#yearFilters input[data-type="year"]:checked')).map(cb => cb.value),
+        hasPreview: !!(hasPreview && hasPreview.checked),
+        noPreview: !!(noPreview && noPreview.checked)
+    };
 }
 
-        const matchFound = textMatch && categoryMatch && sourceMatch && aiMatch && langMatch && genderMatch && yearMatch;
-        row.style.display = matchFound ? '' : 'none';
+function ttsRowMatchesFilters(row, filters, includePreview = true) {
+    if (filters.search && (row.innerText || '').toLowerCase().indexOf(filters.search) === -1) return false;
+    if (filters.categories.length && !filters.categories.includes(row.dataset.category || '')) return false;
+
+    const rowSources = (row.dataset.source || '').split('|').map(s => s.trim()).filter(Boolean);
+    if (filters.sources.length && !filters.sources.some(source => rowSources.includes(source))) return false;
+
+    if (filters.ai || filters.normal) {
+        if (filters.ai && !filters.normal && row.dataset.isai !== '1') return false;
+        if (!filters.ai && filters.normal && row.dataset.isai === '1') return false;
+    }
+
+    if (filters.languages.length) {
+        const rowLanguages = (row.dataset.languages || '').split(',').map(s => s.trim()).filter(Boolean);
+        if (!rowLanguages.includes('*') && !filters.languages.some(language => rowLanguages.includes(language))) return false;
+    }
+
+    if (filters.genders.length && !filters.genders.includes((row.dataset.gender || '').trim())) return false;
+
+    if (filters.years.length) {
+        const year = (row.dataset.year || '').trim();
+        const bucket = year === '2026' ? '2026' : year === '2025' ? '2025' : '2024_or_earlier';
+        if (!filters.years.includes(bucket)) return false;
+    }
+
+    if (includePreview) {
+        const hasOnly = filters.hasPreview && !filters.noPreview;
+        const noOnly = filters.noPreview && !filters.hasPreview;
+        if (hasOnly && row.dataset.hasPreview !== '1') return false;
+        if (noOnly && row.dataset.hasPreview === '1') return false;
+    }
+
+    return true;
+}
+
+
+function searchTable() {
+    const rows = Array.from(document.querySelectorAll('#ttsList li'));
+    const filters = getTtsFilterState();
+    rows.forEach(row => {
+        row.style.display = ttsRowMatchesFilters(row, filters) ? '' : 'none';
     });
 
 
@@ -441,6 +448,11 @@ if (checkedYears.length > 0) {
             boxes.forEach(cb => { const lab = cb.nextElementSibling ? cb.nextElementSibling.textContent.trim() : cb.value; active.push({ type: 'gender', label: lab, value: cb.value }); });
         }
 
+        const hasPreview = document.getElementById('filterHasPreview');
+        const noPreview = document.getElementById('filterNoPreview');
+        if (hasPreview && hasPreview.checked) active.push({ type: 'preview', label: 'Heeft voorbeeld', value: 'has' });
+        if (noPreview && noPreview.checked) active.push({ type: 'preview', label: 'Geen voorbeeld', value: 'no' });
+
         if (window.activeFilters && typeof window.activeFilters.render === 'function') window.activeFilters.render(document.getElementById('activeFiltersContainer'), active);
     } catch (e) { console.error('active filters render failed (tts)', e); }
 }
@@ -448,6 +460,8 @@ if (checkedYears.length > 0) {
 
 function computeFilterCounts() {
     const data = (typeof ttsTable !== 'undefined' && Array.isArray(ttsTable)) ? ttsTable : [];
+    const rows = Array.from(document.querySelectorAll('#ttsList li'));
+    const currentFilters = getTtsFilterState();
 
     const checkedCats = Array.from(document.querySelectorAll('#categoryFilters input[data-type="category"]:checked')).map(c => c.value);
     const checkedLangs = Array.from(document.querySelectorAll('#languageFilters input[data-type="lang"]:checked')).map(c => c.value);
@@ -463,6 +477,19 @@ function computeFilterCounts() {
         const type = cb.getAttribute('data-type');
         const value = cb.value;
 
+        if (type === 'preview') {
+            const matchesPreview = value === 'has' ? '1' : '0';
+            const count = rows.reduce((acc, row) => {
+                if (!ttsRowMatchesFilters(row, currentFilters, false)) return acc;
+                return row.dataset.hasPreview === matchesPreview ? acc + 1 : acc;
+            }, 0);
+            const parent = cb.parentElement || cb.closest('label');
+            if (parent) {
+                const span = parent.querySelector('.filter-count');
+                if (span) span.textContent = ' (' + count + ')';
+            }
+            return;
+        }
 
         let selCats = checkedCats.slice();
         let selSources = checkedSources.slice();
@@ -800,6 +827,10 @@ try {
     const favEl = document.getElementById('filterFavorites');
     if (favEl) favEl.addEventListener('change', () => { searchTable(); computeFilterCounts(); });
 } catch (e) { }
+['filterHasPreview', 'filterNoPreview'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.addEventListener('change', () => { searchTable(); computeFilterCounts(); });
+});
 
 
 function updateFavoritesFilterVisibility() {
@@ -1087,7 +1118,7 @@ function attachPreviewHandlers() {
         if (!first) return;
         const display = first.innerText.trim();
         const code = r.dataset.code || display;
-        first.title = 'Klik voor voorbeeld';
+        first.title = 'Klik voor meer info';
         first.addEventListener('click', () => showPreview('tts', display, code));
         previewExists('tts', display, code, (exists) => {
             if (exists) {
@@ -1236,6 +1267,9 @@ window.addEventListener('activeFilter:remove', (ev) => {
                 const input = Array.from(container.querySelectorAll('input[type="checkbox"]')).find(i => i.value === value);
                 if (input) input.checked = false;
             }
+        } else if (type === 'preview') {
+            const input = document.getElementById(value === 'has' ? 'filterHasPreview' : 'filterNoPreview');
+            if (input) input.checked = false;
         }
 
         searchTable();
@@ -1252,6 +1286,10 @@ window.addEventListener('activeFilter:clear', () => {
             if (!c) return;
             const inputs = Array.from(c.querySelectorAll('input[type="checkbox"]'));
             inputs.forEach(i => { if (i.checked) { i.checked = false; i.dispatchEvent(new Event('change')); } });
+        });
+        ['filterHasPreview', 'filterNoPreview'].forEach(id => {
+            const input = document.getElementById(id);
+            if (input) input.checked = false;
         });
         ['filterAI', 'filterNormal', 'filterMale', 'filterFemale'].forEach(id => {
             const el = document.getElementById(id); if (el && (el.type === 'checkbox')) { el.checked = false; el.dispatchEvent(new Event('change')); }

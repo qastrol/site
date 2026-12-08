@@ -91,7 +91,8 @@
                 { name: 'Categorieën', match: (v, el) => inContainer(el, 'sourceFilters') },
                 { name: 'Type stem', match: (v, el) => inContainer(el, 'genderFilters') },
                 { name: 'Talen', match: (v, el) => inContainer(el, 'languageFilters') },
-                { name: 'Stem afkomstig uit', match: (v, el) => inContainer(el, 'yearFilters') }
+                { name: 'Stem afkomstig uit', match: (v, el) => inContainer(el, 'yearFilters') },
+                { name: 'Voorbeeld beschikbaar', match: (v) => v.id === 'filterHasPreview' || v.id === 'filterNoPreview' }
             ],
             soundeffects: [
                 { name: 'Zoekopdracht', match: (v) => v.type === 'text' && v.id === 'searchInput' },

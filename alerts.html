@@ -36,8 +36,12 @@
 
     <div class="panel-grid">
         <aside class="sidebar filter-panel" id="filterPanel">
-            <button class="filter-toggle" id="filterToggle" aria-expanded="false">Filters</button>
-            <h3 class="filter-title">Filters</h3>
+            <div class="filter-panel-header">
+                <h3 class="filter-title">Filters</h3>
+                <button class="filter-toggle" id="filterToggle" aria-expanded="true" aria-label="Filters inklappen" title="Filters inklappen">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+            </div>
 
             <details class="filter-option" open>
                 <summary>Zoek</summary>

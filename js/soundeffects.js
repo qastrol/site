@@ -234,7 +234,7 @@ function refreshTable() {
 
         const main = document.createElement('div'); main.className = 'item-listing__main';
         const left = document.createElement('div'); left.className = 'item-listing__left';
-        const name = document.createElement('div'); name.className = 'item-name'; name.title = 'Klik voor voorbeeld';
+        const name = document.createElement('div'); name.className = 'item-name'; name.title = 'Klik voor meer info';
         const nameText = document.createElement('span'); nameText.className = 'item-name-text'; nameText.textContent = item.name || ''; name.appendChild(nameText);
         const starEl = document.createElement('span'); starEl.className = 'fav-indicator';
         try {
@@ -1100,7 +1100,7 @@ function attachPreviewHandlers() {
 
         const code = (li && li.dataset.code) ? (li.dataset.code) : first.innerText.trim();
         const display = (li && li.dataset.name) ? (li.dataset.name) : first.innerText.trim();
-        first.title = 'Klik voor voorbeeld';
+        first.title = 'Klik voor meer info';
 
         try {
             const key = normalizeNameForFile(code);

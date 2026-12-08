@@ -804,6 +804,14 @@ main.tekst {
     flex: 0 0 auto;
 }
 
+.tts-page .filter-group label {
+    margin-bottom: 0;
+}
+
+.tts-page .filter-group .filter-count {
+    font-weight: normal;
+}
+
 /* Make sure flexible wrappers inside the sidebar can shrink when needed */
 .sidebar .filter-group > div,
 .sidebar .filter-group > label,
@@ -1009,7 +1017,7 @@ details.filter-option:not([open]) > summary::after {
     float: right;
 }
 
-/* When the panel is collapsed (mobile), hide the sidebar content except the toggle */
+/* Hide the sidebar when collapsed; target pages retain a compact arrow control. */
 .filter-panel.collapsed {
     display: none;
 }
@@ -1022,9 +1030,86 @@ details.filter-option:not([open]) > summary::after {
     .sidebar.filter-panel { width: 100%; position: static; max-height: none; overflow: visible; }
 }
 
-/* On large screens ensure the toggle is hidden and the panel always visible */
+/* Keep the panel visible on desktop unless it is intentionally collapsed. */
 @media (min-width: 901px) {
-    .filter-panel { display: block !important; }
+    .filter-panel { display: block; }
+}
+
+.filter-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.filter-panel-header .filter-title {
+    margin: 0;
+}
+
+.filter-share-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin-left: auto;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+@media (min-width: 901px) {
+    .alerts-page .sidebar.filter-panel .filter-toggle,
+    .tts-page .sidebar.filter-panel .filter-toggle,
+    .soundeffects-page .sidebar.filter-panel .filter-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        margin: 0;
+        flex: 0 0 28px;
+        background: transparent;
+        color: var(--muted-text-color);
+        border: 1px solid var(--table-border-color);
+        border-radius: 4px;
+    }
+
+    .alerts-page .sidebar.filter-panel .filter-toggle:hover,
+    .tts-page .sidebar.filter-panel .filter-toggle:hover,
+    .soundeffects-page .sidebar.filter-panel .filter-toggle:hover {
+        background: var(--button-background-color);
+        color: var(--button-text-color);
+    }
+
+    .alerts-page .sidebar.filter-panel.collapsed,
+    .tts-page .sidebar.filter-panel.collapsed,
+    .soundeffects-page .sidebar.filter-panel.collapsed {
+        display: block;
+        width: 40px;
+        min-width: 40px;
+        max-width: 40px;
+        flex: 0 0 40px;
+        padding: 8px 4px;
+        overflow: hidden;
+    }
+
+    .alerts-page .sidebar.filter-panel.collapsed .filter-panel-header,
+    .tts-page .sidebar.filter-panel.collapsed .filter-panel-header,
+    .soundeffects-page .sidebar.filter-panel.collapsed .filter-panel-header {
+        justify-content: center;
+        margin-bottom: 0;
+    }
+
+    .alerts-page .sidebar.filter-panel.collapsed .filter-title,
+    .alerts-page .sidebar.filter-panel.collapsed .filter-share-btn,
+    .alerts-page .sidebar.filter-panel.collapsed > :not(.filter-panel-header),
+    .tts-page .sidebar.filter-panel.collapsed .filter-title,
+    .tts-page .sidebar.filter-panel.collapsed .filter-share-btn,
+    .tts-page .sidebar.filter-panel.collapsed > :not(.filter-panel-header),
+    .soundeffects-page .sidebar.filter-panel.collapsed .filter-title,
+    .soundeffects-page .sidebar.filter-panel.collapsed .filter-share-btn,
+    .soundeffects-page .sidebar.filter-panel.collapsed > :not(.filter-panel-header) {
+        display: none;
+    }
 }
 
 /* New responsive item-listing (card-like rows that behave like table rows)
@@ -2316,6 +2401,33 @@ details.filter-option:not([open]) > summary::after {
     min-width: 0;
     overflow-wrap: anywhere;
     white-space: normal;
+}
+
+.tts-page .tts-language-flag {
+    display: none;
+}
+
+.tts-page .item-listing.compact-view .tts-language-flag {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    line-height: 1;
+}
+
+.tts-page .item-listing.compact-view .item-name.has-language-flag {
+    gap: 2px;
+}
+
+.tts-page .item-listing.compact-view .item-name.has-language-flag .fav-indicator {
+    margin-left: 0;
+}
+
+.tts-page .tts-language-flag svg {
+    display: block;
+    width: 20px;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 2px;
 }
 
 /* Onderste rij met code + kopieerknop op zowel desktop als mobiel */
