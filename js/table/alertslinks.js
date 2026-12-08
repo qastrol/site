@@ -7,7 +7,8 @@ const alertsLinks = {
     "alerts/150goals.mp3"
   ],
   "200vissen": [
-    "alerts/200vissen.mp3"
+    "alerts/200vissen.mp3",
+    "alerts/200vissen.webm"
   ],
   "2euro": [
     "alerts/2euro.mp4"
@@ -23,6 +24,9 @@ const alertsLinks = {
   ],
   "67": [
     "alerts/67.mp4"
+  ],
+  "6tien": [
+    "alerts/6tien.webm"
   ],
   "7grandfeest": [
     "alerts/7grandfeest.webm"
@@ -166,6 +170,9 @@ const alertsLinks = {
   "emergencymeeting": [
     "alerts/emergencymeeting.webm"
   ],
+  "ergofmnu": [
+    "alerts/ergofmnu.webm"
+  ],
   "estate": [
     "alerts/estate.mp4"
   ],
@@ -177,6 +184,9 @@ const alertsLinks = {
   ],
   "fever": [
     "alerts/fever.webm"
+  ],
+  "fishspin": [
+    "alerts/fishspin.mp4"
   ],
   "fryslan": [
     "alerts/fryslan.mp4"
@@ -195,6 +205,9 @@ const alertsLinks = {
   ],
   "geenneus": [
     "alerts/geenneus.webm"
+  ],
+  "gemist": [
+    "alerts/gemist.mp4"
   ],
   "gigachad": [
     "alerts/gigachad.webm"
@@ -292,11 +305,17 @@ const alertsLinks = {
   "iwon": [
     "alerts/iwon.webm"
   ],
+  "jadaarbenik": [
+    "alerts/jadaarbenik.mp4"
+  ],
   "jeanmineur": [
     "alerts/jeanmineur.mp4"
   ],
   "jerma": [
     "alerts/jerma.mp4"
+  ],
+  "jouwhuis": [
+    "alerts/jouwhuis.mp4"
   ],
   "kapiteinkoek": [
     "alerts/kapiteinkoek.mp4"
@@ -312,6 +331,9 @@ const alertsLinks = {
   ],
   "kat": [
     "alerts/kat.webm"
+  ],
+  "katvis": [
+    "alerts/katvis.mp4"
   ],
   "kauloboszhard": [
     "alerts/kauloboszhard.webm"
@@ -376,6 +398,9 @@ const alertsLinks = {
   "mexico": [
     "alerts/mexico.mp4"
   ],
+  "mexicocic": [
+    "alerts/mexicocic.mp4"
+  ],
   "minecraft": [
     "alerts/minecraft.webm"
   ],
@@ -393,6 +418,9 @@ const alertsLinks = {
   ],
   "mosterd": [
     "alerts/mosterd.mp4"
+  ],
+  "muntjevsmaps": [
+    "alerts/muntjevsmaps.mp4"
   ],
   "mus": [
     "alerts/mus.webm"
@@ -419,7 +447,7 @@ const alertsLinks = {
     "alerts/noobbewaarder.mp4"
   ],
   "nos": [
-    "alerts/nos.mp4"
+    "alerts/nos.webm"
   ],
   "pacman": [
     "alerts/pacman.mp4"
@@ -481,6 +509,9 @@ const alertsLinks = {
   "rock": [
     "alerts/rock.webm"
   ],
+  "rotonde": [
+    "alerts/rotonde.mp4"
+  ],
   "rtl4": [
     "alerts/rtl4.mp4"
   ],
@@ -514,6 +545,9 @@ const alertsLinks = {
   "skyrim": [
     "alerts/skyrim.webm"
   ],
+  "smurf6": [
+    "alerts/smurf6.webm"
+  ],
   "snipe": [
     "alerts/snipe.webm"
   ],
@@ -528,6 +562,9 @@ const alertsLinks = {
   ],
   "sportschannel": [
     "alerts/sportschannel.mp4"
+  ],
+  "spreekbeurt": [
+    "alerts/spreekbeurt.webm"
   ],
   "steve": [
     "alerts/steve.mp4"
@@ -580,8 +617,14 @@ const alertsLinks = {
   "usedtoknow": [
     "alerts/usedtoknow.mp4"
   ],
+  "verdernergensom": [
+    "alerts/verdernergensom.mp4"
+  ],
   "veryhard": [
     "alerts/veryhard.mp3"
+  ],
+  "visauto": [
+    "alerts/visauto.webm"
   ],
   "visintro": [
     "alerts/visintro.webm"
@@ -591,6 +634,9 @@ const alertsLinks = {
   ],
   "visprofessioneel": [
     "alerts/visprofessioneel.mp4"
+  ],
+  "vissenisz": [
+    "alerts/vissenisz.mp4"
   ],
   "vlag": [
     "alerts/vlag.mp4"
@@ -647,6 +693,7 @@ const alertsLinks = {
     "alerts/wwe.mp4"
   ],
   "xbox": [
+    "alerts/xbox.mp4",
     "alerts/xbox.webm"
   ],
   "youtube": [
