@@ -680,6 +680,9 @@ const alertsLinks = {
   "wes": [
     "alerts/wes.mp4"
   ],
+  "wespelenminecraft": [
+    "alerts/wespelenminecraft.webm"
+  ],
   "westereen": [
     "alerts/westereen.mp4"
   ],
@@ -702,7 +705,8 @@ const alertsLinks = {
     "alerts/wwe.mp4"
   ],
   "xbox": [
-    "alerts/xbox.mp4"
+    "alerts/xbox.mp4",
+    "alerts/xbox.webm"
   ],
   "youtube": [
     "alerts/youtube.mp4"
