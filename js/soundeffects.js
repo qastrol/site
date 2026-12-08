@@ -894,7 +894,7 @@ function createPreviewOverlay() {
     return overlay;
 }
 
-function renderPreviewDetails(overlay, code, displayName) {
+function renderPreviewDetails(overlay, displayName, code) {
     const body = overlay.querySelector('#preview-body');
     if (!body) return;
 
@@ -902,7 +902,7 @@ function renderPreviewDetails(overlay, code, displayName) {
     const targetKey = norm(code || displayName);
 
     let li = null;
-    const rows = Array.from(document.querySelectorAll('#alertList li'));
+    const rows = Array.from(document.querySelectorAll('#soundEffectsList li'));
     for (const r of rows) {
         const rk = norm(r.dataset.code || r.dataset.name || '');
         if (rk && rk === targetKey) { li = r; break; }
@@ -912,8 +912,8 @@ function renderPreviewDetails(overlay, code, displayName) {
     let codeText = code || (li ? li.dataset.code : '') || '';
     let infoBar = (li && li._infoBar) ? li._infoBar.cloneNode(true) : null;
 
-    const found = (typeof alertsTable !== 'undefined' && Array.isArray(alertsTable))
-        ? alertsTable.find(it => norm(it.code || it.name || '') === targetKey)
+    const found = (typeof soundeffectsTable !== 'undefined' && Array.isArray(soundeffectsTable))
+        ? soundeffectsTable.find(it => norm(it.code || it.name || '') === targetKey)
         : null;
 
     if (found) {
@@ -977,7 +977,7 @@ function renderPreviewDetails(overlay, code, displayName) {
     if (codeText) {
         const codeRow = document.createElement('div');
         codeRow.className = 'preview-details__code-row';
-        codeRow.innerHTML = `<span>Alertcode:</span><code class="preview-details__code"></code>`;
+        codeRow.innerHTML = `<span>Code:</span><code class="preview-details__code"></code>`;
         codeRow.querySelector('code').textContent = codeText;
         details.appendChild(codeRow);
     }

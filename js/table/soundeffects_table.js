@@ -71,7 +71,7 @@
         "year": 2024
     },
     {
-        "name": "Smash Bros: Challenger Approaching",
+        "name": "Smash Bros: Challenger",
         "description": "Een nieuwe challenger in Super Smash Bros",
         "category": [
             "Gaming"
@@ -112,7 +112,7 @@
         "year": 2024
     },
     {
-        "name": "Super Smash Bros: Critical Hit",
+        "name": "Smash Bros: Critical Hit",
         "description": "Een critical hit in Super Smash Bros.",
         "category": [
             "Gaming"
@@ -242,7 +242,7 @@
         "year": 2024
     },
     {
-        "name": "New Super Mario Bros: Game Over",
+        "name": "Game Over",
         "description": "Game over in New Super Mario Bros.",
         "category": [
             "Gaming"

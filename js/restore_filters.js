@@ -89,7 +89,6 @@
                 { name: 'TTS-dienst', match: (v, el) => inContainer(el, 'categoryFilters') },
                 { name: 'AI', match: (v, el) => inContainer(el, 'typeFilters') },
                 { name: 'Categorieën', match: (v, el) => inContainer(el, 'sourceFilters') },
-                { name: 'Ondersteun audio tags', match: (v, el) => inContainer(el, 'audioTagFilters') },
                 { name: 'Type stem', match: (v, el) => inContainer(el, 'genderFilters') },
                 { name: 'Talen', match: (v, el) => inContainer(el, 'languageFilters') },
                 { name: 'Stem afkomstig uit', match: (v, el) => inContainer(el, 'yearFilters') }

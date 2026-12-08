@@ -12,14 +12,23 @@ const ttsLinks = {
   "bert": [
     "tts/bert.mp3"
   ],
+  "bikker": [
+    "tts/bikker.mp3"
+  ],
   "bontenbal": [
     "tts/bontenbal.mp3"
   ],
   "canvas": [
     "tts/canvas.mp3"
   ],
+  "deleeuw": [
+    "tts/deleeuw.mp3"
+  ],
   "derksen": [
     "tts/derksen.mp3"
+  ],
+  "eerdmans": [
+    "tts/eerdmans.mp3"
   ],
   "enzoknol": [
     "tts/enzoknol.mp3"
@@ -57,6 +66,9 @@ const ttsLinks = {
   "karbonkel": [
     "tts/karbonkel.mp3"
   ],
+  "kersseboom": [
+    "tts/kersseboom.mp3"
+  ],
   "kesbeke": [
     "tts/kesbeke.mp3"
   ],
@@ -71,6 +83,9 @@ const ttsLinks = {
   ],
   "lubach": [
     "tts/lubach.mp3"
+  ],
+  "maxima": [
+    "tts/maxima.mp3"
   ],
   "meiland": [
     "tts/meiland.mp3"
@@ -114,6 +129,9 @@ const ttsLinks = {
   "rutte": [
     "tts/rutte.mp3"
   ],
+  "samson": [
+    "tts/samson.mp3"
+  ],
   "schoof": [
     "tts/schoof.mp3"
   ],
@@ -123,14 +141,17 @@ const ttsLinks = {
   "spongebob": [
     "tts/spongebob.mp3"
   ],
-  "tellsell": [
-    "tts/tellsell.mp3"
+  "telsell": [
+    "tts/telsell.mp3"
   ],
   "tommie": [
     "tts/tommie.mp3"
   ],
   "vandergijp": [
     "tts/vandergijp.mp3"
+  ],
+  "vanderplas": [
+    "tts/vanderplas.mp3"
   ],
   "vanderzandt": [
     "tts/vanderzandt.mp3"
@@ -161,12 +182,6 @@ const ttsLinks = {
   ],
   "yesilgoz": [
     "tts/yesilgoz.mp3"
-  ],
-  "deleeuw": [
-    "tts/deleeuw.mp3"
-  ],
-    "vanderplas": [
-    "tts/vanderplas.mp3"
   ]
 };
 window.ttsLinks = ttsLinks;

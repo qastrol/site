@@ -137,7 +137,6 @@ function renderTtsTable() {
         }
         if (humanLangs) infoParts.push({ text: humanLangs, facet: 'lang' });
         if (item.isAI) infoParts.push({ text: 'AI-stem', facet: 'type' });
-        if (item.supportsAudioTags) infoParts.push({ text: 'Ondersteunt audio tags', facet: 'audio' });
         if (item.year) infoParts.push({ text: String(item.year), facet: 'year' });
 
 
@@ -217,7 +216,6 @@ function renderTtsTable() {
         li.dataset.source = dsSources;
         li.dataset.gender = (item.type || '').toString();
         li.dataset.isai = item.isAI ? '1' : '0';
-        li.dataset.supportsaudiotags = item.supportsAudioTags ? '1' : '0';
         li.dataset.languages = (Array.isArray(item.languages) ? item.languages : (item.languages ? [item.languages] : [])).join(',');
         li.dataset.year = (item.year != null) ? String(item.year) : '';
 
@@ -327,10 +325,6 @@ function searchTable() {
     const normalCheckbox = document.querySelector('#filterNormal');
     const aiChecked = aiCheckbox ? aiCheckbox.checked : false;
     const normalChecked = normalCheckbox ? normalCheckbox.checked : false;
-    const supportsCb = document.querySelector('#filterSupports');
-    const notSupportsCb = document.querySelector('#filterNotSupports');
-    const supportsChecked = supportsCb ? supportsCb.checked : false;
-    const notSupportsChecked = notSupportsCb ? notSupportsCb.checked : false;
     const checkedLangInputs = Array.from(document.querySelectorAll('#languageFilters input[data-type="lang"]:checked'));
     const checkedLangs = checkedLangInputs.map(cb => cb.value);
 
@@ -366,14 +360,6 @@ function searchTable() {
         }
 
 
-        let supportsMatch = true;
-        if (supportsChecked || notSupportsChecked) {
-            if (supportsChecked && !notSupportsChecked) supportsMatch = row.dataset.supportsaudiotags === '1';
-            else if (!supportsChecked && notSupportsChecked) supportsMatch = row.dataset.supportsaudiotags === '0';
-            else supportsMatch = true;
-        }
-
-
         let langMatch = true;
         if (checkedLangs.length > 0) {
             const rowLangs = (row.dataset.languages || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -398,7 +384,7 @@ if (checkedYears.length > 0) {
     yearMatch = checkedYears.indexOf(bucket) !== -1;
 }
 
-        const matchFound = textMatch && categoryMatch && sourceMatch && aiMatch && langMatch && genderMatch && supportsMatch && yearMatch;
+        const matchFound = textMatch && categoryMatch && sourceMatch && aiMatch && langMatch && genderMatch && yearMatch;
         row.style.display = matchFound ? '' : 'none';
     });
 
@@ -455,11 +441,6 @@ if (checkedYears.length > 0) {
             boxes.forEach(cb => { const lab = cb.nextElementSibling ? cb.nextElementSibling.textContent.trim() : cb.value; active.push({ type: 'gender', label: lab, value: cb.value }); });
         }
 
-        const audioContainer = document.getElementById('audioTagFilters');
-        if (audioContainer) {
-            const boxes = Array.from(audioContainer.querySelectorAll('input[type="checkbox"]:checked'));
-            boxes.forEach(cb => { const lab = cb.nextElementSibling ? cb.nextElementSibling.textContent.trim() : cb.value; active.push({ type: 'audio', label: lab, value: cb.value }); });
-        }
         if (window.activeFilters && typeof window.activeFilters.render === 'function') window.activeFilters.render(document.getElementById('activeFiltersContainer'), active);
     } catch (e) { console.error('active filters render failed (tts)', e); }
 }
@@ -477,12 +458,6 @@ function computeFilterCounts() {
     const normalCheckbox = document.querySelector('#filterNormal');
     const aiChecked = aiCheckbox ? aiCheckbox.checked : false;
     const normalChecked = normalCheckbox ? normalCheckbox.checked : false;
-    const supportsCheckbox = document.querySelector('#filterSupports');
-    const notSupportsCheckbox = document.querySelector('#filterNotSupports');
-    const supportsChecked = supportsCheckbox ? supportsCheckbox.checked : false;
-    const notSupportsChecked = notSupportsCheckbox ? notSupportsCheckbox.checked : false;
-
-
     const allCbs = Array.from(document.querySelectorAll('#filterPanel input[type="checkbox"]'));
     allCbs.forEach(cb => {
         const type = cb.getAttribute('data-type');
@@ -496,19 +471,12 @@ function computeFilterCounts() {
         let selYears = checkedYears.slice();
         let selAi = aiChecked;
         let selNormal = normalChecked;
-        let selSupportsTrue = supportsChecked;
-        let selSupportsFalse = notSupportsChecked;
-
-
         if (type === 'category') selCats = [];
         if (type === 'source') selSources = [];
         if (type === 'lang') selLangs = [];
         if (type === 'gender') selGenders = [];
         if (type === 'year') selYears = [];
         if (type === 'type') { selAi = false; selNormal = false; }
-        if (type === 'audio') { selSupportsTrue = false; selSupportsFalse = false; }
-
-
         if (type === 'category') selCats = [value];
         if (type === 'source') selSources = [value];
         else if (type === 'lang') selLangs = [value];
@@ -518,12 +486,6 @@ function computeFilterCounts() {
             if (value === 'ai') { selAi = true; selNormal = false; }
             else if (value === 'normal') { selAi = false; selNormal = true; }
         }
-        else if (type === 'audio') {
-            if (value === 'supports') { selSupportsTrue = true; selSupportsFalse = false; }
-            else if (value === 'notsupports') { selSupportsTrue = false; selSupportsFalse = true; }
-        }
-
-
         const count = data.reduce((acc, item) => {
 
             if (selCats.length > 0) {
@@ -544,11 +506,6 @@ function computeFilterCounts() {
             if (selAi || selNormal) {
                 if (selAi && !selNormal) { if (!item.isAI) return acc; }
                 else if (!selAi && selNormal) { if (item.isAI) return acc; }
-            }
-
-            if (typeof selSupportsTrue !== 'undefined' && (selSupportsTrue || selSupportsFalse)) {
-                if (selSupportsTrue && !selSupportsFalse) { if (!item.supportsAudioTags) return acc; }
-                else if (!selSupportsTrue && selSupportsFalse) { if (item.supportsAudioTags) return acc; }
             }
 
             if (selLangs.length > 0) {
@@ -693,55 +650,6 @@ function buildCategoryFilters() {
     normalCount.textContent = '';
     normalWrapper.appendChild(normalCount);
     typeContainer.appendChild(normalWrapper);
-
-
-    const audioContainer = document.getElementById('audioTagFilters');
-    if (audioContainer) {
-        audioContainer.innerHTML = '';
-        const supWrapper = document.createElement('label');
-        supWrapper.style.display = 'block';
-        supWrapper.style.marginBottom = '6px';
-        const supCb = document.createElement('input');
-        supCb.type = 'checkbox';
-        supCb.id = 'filterSupports';
-        supCb.setAttribute('data-type', 'audio');
-        supCb.value = 'supports';
-        supCb.addEventListener('change', () => { searchTable(); computeFilterCounts(); });
-        supWrapper.appendChild(supCb);
-        const supSpan = document.createElement('span');
-        supSpan.style.fontWeight = 'normal';
-        supSpan.textContent = 'Ja';
-        supWrapper.appendChild(supSpan);
-        const supCount = document.createElement('span');
-        supCount.className = 'filter-count';
-        supCount.style.marginLeft = '6px';
-        supCount.style.color = '#666';
-        supCount.textContent = '';
-        supWrapper.appendChild(supCount);
-        audioContainer.appendChild(supWrapper);
-
-        const notSupWrapper = document.createElement('label');
-        notSupWrapper.style.display = 'block';
-        notSupWrapper.style.marginBottom = '6px';
-        const notSupCb = document.createElement('input');
-        notSupCb.type = 'checkbox';
-        notSupCb.id = 'filterNotSupports';
-        notSupCb.setAttribute('data-type', 'audio');
-        notSupCb.value = 'notsupports';
-        notSupCb.addEventListener('change', () => { searchTable(); computeFilterCounts(); });
-        notSupWrapper.appendChild(notSupCb);
-        const notSupSpan = document.createElement('span');
-        notSupSpan.style.fontWeight = 'normal';
-        notSupSpan.textContent = 'Nee';
-        notSupWrapper.appendChild(notSupSpan);
-        const notSupCount = document.createElement('span');
-        notSupCount.className = 'filter-count';
-        notSupCount.style.marginLeft = '6px';
-        notSupCount.style.color = '#666';
-        notSupCount.textContent = '';
-        notSupWrapper.appendChild(notSupCount);
-        audioContainer.appendChild(notSupWrapper);
-    }
 
 
     const gTitle = document.createElement('div');
@@ -1055,7 +963,6 @@ function renderPreviewDetails(overlay, displayName, code) {
         const humanLangs = langLabel(langsArr);
         if (humanLangs) parts.push(humanLangs);
         if (found.isAI) parts.push('AI-stem');
-        if (found.supportsAudioTags) parts.push('Ondersteunt audio tags');
         if (found.year) parts.push(String(found.year));
 
         if (parts.length) {
@@ -1230,12 +1137,6 @@ function applyFilterFromInfoTts(facet, text) {
         }
     }
 
-    if (facet === 'audio') {
-
-        const inp = document.getElementById('filterSupports'); if (inp) { if (!inp.checked) { inp.checked = true; inp.dispatchEvent(new Event('change')); } searchTable(); computeFilterCounts(); return; }
-    }
-
-
     function openGroupFor(id) {
         try {
             const el = document.getElementById(id);
@@ -1335,11 +1236,6 @@ window.addEventListener('activeFilter:remove', (ev) => {
                 const input = Array.from(container.querySelectorAll('input[type="checkbox"]')).find(i => i.value === value);
                 if (input) input.checked = false;
             }
-        } else if (type === 'audio') {
-            const container = document.getElementById('audioTagFilters'); if (container) {
-                const input = Array.from(container.querySelectorAll('input[type="checkbox"]')).find(i => i.value === value);
-                if (input) input.checked = false;
-            }
         }
 
         searchTable();
@@ -1351,13 +1247,13 @@ window.addEventListener('activeFilter:clear', () => {
     try {
         const s = document.getElementById('searchInput'); if (s) s.value = '';
 
-        ['categoryFilters', 'typeFilters', 'genderFilters', 'languageFilters', 'audioTagFilters', 'sourceFilters'].forEach(id => {
+        ['categoryFilters', 'typeFilters', 'genderFilters', 'languageFilters', 'sourceFilters'].forEach(id => {
             const c = document.getElementById(id);
             if (!c) return;
             const inputs = Array.from(c.querySelectorAll('input[type="checkbox"]'));
             inputs.forEach(i => { if (i.checked) { i.checked = false; i.dispatchEvent(new Event('change')); } });
         });
-        ['filterAI', 'filterNormal', 'filterSupports', 'filterNotSupports', 'filterMale', 'filterFemale', 'filterSupports', 'filterNotSupports'].forEach(id => {
+        ['filterAI', 'filterNormal', 'filterMale', 'filterFemale'].forEach(id => {
             const el = document.getElementById(id); if (el && (el.type === 'checkbox')) { el.checked = false; el.dispatchEvent(new Event('change')); }
         });
 

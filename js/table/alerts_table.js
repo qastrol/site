@@ -310,5 +310,5 @@
 	{ name: "Rotondereclame", description: "Beschrijving voor rotonde", code: "<rotonde>", year: 2026 },
 	{ name: "Merry Christmas Xbox", description: "Usher wenst je een fijne kerst", code: "<xbox>", year: 2026 },
 	{ name: "Songrequest", description: "Plaats een YouTube-link in je donatiebericht. Deze wordt vervolgens afgespeeld. Als er meerdere songrequests gaande zijn, kan het zijn dat er een wachtrij is en je moet wachten op je songrequest. De video moet korter zijn dan 5 minuten.", code: "<sr>", year: 2026 },
-	{ name: "Alert voor nos", description: "Beschrijving voor nos", code: "<nos>" },
-];
+	{ name: "NOS intro", description: "Kerstknallers-stijl", code: "<nos>", year: 2026 },
+	{ name: "Tony alarm", description: "🚨", code: "<tony>", year: 2026 }];

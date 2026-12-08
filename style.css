@@ -2280,11 +2280,15 @@ details.filter-option:not([open]) > summary::after {
     gap: 4px;
 }
 
-.alerts-page .item-listing.compact-view .item-name {
+.alerts-page .item-listing.compact-view .item-name,
+.soundeffects-page .item-listing.compact-view .item-name,
+.tts-page .item-listing.compact-view .item-name {
     cursor: pointer;
 }
 
-.alerts-page .item-listing.compact-view .item-name::after {
+.alerts-page .item-listing.compact-view .item-name::after,
+.soundeffects-page .item-listing.compact-view .item-name::after,
+.tts-page .item-listing.compact-view .item-name::after {
     content: "i";
     display: inline-flex;
     align-items: center;
@@ -2301,14 +2305,17 @@ details.filter-option:not([open]) > summary::after {
     line-height: 1;
 }
 
-.alerts-page .item-listing.compact-view .item-name:hover .item-name-text {
+.alerts-page .item-listing.compact-view .item-name:hover .item-name-text,
+.soundeffects-page .item-listing.compact-view .item-name:hover .item-name-text,
+.tts-page .item-listing.compact-view .item-name:hover .item-name-text {
     text-decoration: underline;
 }
 
 .item-listing.compact-view .item-name-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 /* Onderste rij met code + kopieerknop op zowel desktop als mobiel */
