@@ -30,6 +30,12 @@ const soundeffectsLinks = {
   "badum": [
     "soundeffects/badum.mp3"
   ],
+  "bal": [
+    "soundeffects/bal.mp3"
+  ],
+  "begin": [
+    "soundeffects/begin.mp3"
+  ],
   "biem": [
     "soundeffects/biem.mp3"
   ],
@@ -129,6 +135,9 @@ const soundeffectsLinks = {
   "eendje": [
     "soundeffects/eendje.mp3"
   ],
+  "eerstewoord": [
+    "soundeffects/eerstewoord.mp3"
+  ],
   "ehet": [
     "soundeffects/ehet.mp3"
   ],
@@ -165,14 +174,26 @@ const soundeffectsLinks = {
   "fortnite": [
     "soundeffects/fortnite.mp3"
   ],
+  "fout": [
+    "soundeffects/fout.mp3"
+  ],
   "gameover": [
     "soundeffects/gameover.mp3"
   ],
   "gas": [
     "soundeffects/gas.mp3"
   ],
+  "geengoedwoord": [
+    "soundeffects/geengoedwoord.mp3"
+  ],
+  "gewonnen": [
+    "soundeffects/gewonnen.mp3"
+  ],
   "glas": [
     "soundeffects/glas.mp3"
+  ],
+  "goed": [
+    "soundeffects/goed.mp3"
   ],
   "goeiemiddag": [
     "soundeffects/goeiemiddag.mp3"
@@ -182,6 +203,12 @@ const soundeffectsLinks = {
   ],
   "goofy": [
     "soundeffects/goofy.mp3"
+  ],
+  "groen": [
+    "soundeffects/groen.mp3"
+  ],
+  "groenebal": [
+    "soundeffects/groenebal.mp3"
   ],
   "hammer": [
     "soundeffects/hammer.mp3"
@@ -207,6 +234,9 @@ const soundeffectsLinks = {
   "hiereeneuro": [
     "soundeffects/hiereeneuro.mp3"
   ],
+  "hmmm": [
+    "soundeffects/hmmm.mp3"
+  ],
   "illuminati": [
     "soundeffects/illuminati.mp3"
   ],
@@ -218,6 +248,15 @@ const soundeffectsLinks = {
   ],
   "join": [
     "soundeffects/join.mp3"
+  ],
+  "jp1": [
+    "soundeffects/jp1.mp3"
+  ],
+  "jp2": [
+    "soundeffects/jp2.mp3"
+  ],
+  "jp3": [
+    "soundeffects/jp3.mp3"
   ],
   "klik": [
     "soundeffects/klik.mp3"
@@ -282,6 +321,9 @@ const soundeffectsLinks = {
   "opjemuil": [
     "soundeffects/opjemuil.mp3"
   ],
+  "oranje": [
+    "soundeffects/oranje.mp3"
+  ],
   "oright": [
     "soundeffects/oright.mp3"
   ],
@@ -326,6 +368,9 @@ const soundeffectsLinks = {
   ],
   "rizz": [
     "soundeffects/rizz.mp3"
+  ],
+  "rodebal": [
+    "soundeffects/rodebal.mp3"
   ],
   "runescape": [
     "soundeffects/runescape.mp3"
@@ -393,6 +438,9 @@ const soundeffectsLinks = {
   "tickle": [
     "soundeffects/tickle.mp3"
   ],
+  "tienletterwoord": [
+    "soundeffects/tienletterwoord.mp3"
+  ],
   "tnt": [
     "soundeffects/tnt.mp3"
   ],
@@ -405,14 +453,23 @@ const soundeffectsLinks = {
   "true": [
     "soundeffects/true.mp3"
   ],
+  "tv": [
+    "soundeffects/tv.mp3"
+  ],
   "twohours": [
     "soundeffects/twohours.mp3"
+  ],
+  "ubahn": [
+    "soundeffects/ubahn.mp3"
   ],
   "usb": [
     "soundeffects/usb.mp3"
   ],
   "verdomme": [
     "soundeffects/verdomme.mp3"
+  ],
+  "verloren": [
+    "soundeffects/verloren.mp3"
   ],
   "villager": [
     "soundeffects/villager.mp3"

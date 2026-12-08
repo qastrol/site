@@ -950,7 +950,7 @@ function attachPreviewHandlers() {
         if (!first) return;
         const display = first.innerText.trim();
         const code = (r.dataset.code || '').toString();
-        first.title = 'Klik voor voorbeeld';
+        first.title = 'Klik voor meer informatie';
         first.addEventListener('click', () => showPreview('alerts', code || display, display));
         previewExists('alerts', code || display, display, (exists) => {
             if (exists) first.classList.add('has-preview');

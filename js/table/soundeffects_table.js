@@ -1492,5 +1492,86 @@
         "length": 1152,
         "code": "(slip)",
         "year": 2025
+    },
+    {
+        "name": "Lingo: bal",
+        "description": "Wanneer je een bal pakt in Lingo",
+        "category": [],
+        "length": 1358,
+        "code": "(bal)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: start",
+        "description": "Wanneer je start met een Lingowoord",
+        "category": [],
+        "length": 940,
+        "code": "(begin)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: foute letter",
+        "description": "Een letter komt niet voor in het Lingowoord",
+        "category": [],
+        "length": 235,
+        "code": "(fout)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: woord goed",
+        "description": "Heel knap",
+        "category": [],
+        "length": 5094,
+        "code": "(gewonnen)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: letter goed",
+        "description": "Een letter is op de juiste positie in het Lingowoord",
+        "category": [],
+        "length": 183,
+        "code": "(goed)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: Groen!",
+        "description": "Groooeeenn!",
+        "category": [],
+        "length": 6870,
+        "code": "(groen)",
+        "year": 2026
+
+    },
+    {
+        "name": "Lingo: positie klopt nog niet",
+        "description": "Als een letter voorkomt in het Lingowoord, maar de letter nog niet",
+        "category": [],
+        "length": 235,
+        "code": "(oranje)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: tienletterwoord",
+        "description": "Als een letter onthult wordt bij het tienletterwoord",
+        "category": [],
+        "length": 653,
+        "code": "(tienletterwoord)",
+        "year": 2026
+    },
+    {
+        "name": "Ubahn",
+        "description": "Metro van Berlijn",
+        "category": [],
+        "length": 5355,
+        "code": "(ubahn)",
+        "year": 2026
+    },
+    {
+        "name": "Lingo: woord fout",
+        "description": "Het Lingowoord was niet gevonden",
+        "category": [],
+        "length": 1384,
+        "code": "(verloren)",
+        "year": 2026
     }
 ];

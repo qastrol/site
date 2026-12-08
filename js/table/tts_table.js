@@ -90,4 +90,7 @@ const ttsTable = [
     { name: "Paul de Leeuw", code: "deleeuw:", description: "Paul de Leeuw, presentator", category: "Cartesia", type: "Mannelijk", source: ["TV", "Presentator"], isAI: true, languages: ["*"], year: 2026 },
     { name: "Samson", code: "samson:", description: "Samson, de hond van Gert in Samson en Gert", category: "Cartesia", type: "Mannelijk", source: ["TV"], isAI: true, languages: ["*"], year: 2026 },
     { name: "Astrid Kersseboom", code: "kersseboom:", description: "Astrid Kersseboom, presentator bij de NOS", category: "Cartesia", type: "Vrouwelijk", source: ["TV"], isAI: true, languages: ["*"], year: 2026 },
+    { name: "Mirjam Bikker", code: "bikker:", description: "Mirjam Bikker, fractievoorzitter van ChristenUnie", category: "Cartesia", type: "Vrouwelijk", source: ["Politiek"], isAI: true, languages: ["*"], year: 2026 },
+    { name: "Joost Eerdmans", code: "eerdmans:", description: "Joost Eerdmans, fractievoorzitter van JA21", category: "Cartesia", type: "Mannelijk", source: ["Politiek"], isAI: true, languages: ["*"], year: 2026 },
+    { name: "Máxima", code: "maxima:", description: "Máxima, koningin der Nederlanden", category: "Cartesia", type: "Vrouwelijk", source: ["Politiek"], isAI: true, languages: ["*"], year: 2026 },
 ];
