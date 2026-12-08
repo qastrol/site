@@ -311,4 +311,5 @@
 	{ name: "NOS intro", description: "Kerstknallers-stijl", code: "<nos>", year: 2026, category: "", type: ""},
 	{ name: "Tony alarm", description: "🚨", code: "<tony>", year: 2026, category: "", type: ""},
 	{ name: "Muntje vs Maps trailer", description: "Maar dan met Qastrol als voice-over", code: "<trailer>", year: 2026 },
+	{ name: "Ja we spelen Minecraft", description: "Morrog's Minecraftnummer", code: "<wespelenminecraft>", year: 2026 },
 ];
