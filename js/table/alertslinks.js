@@ -52,6 +52,9 @@ const alertsLinks = {
   "baksteene": [
     "alerts/baksteene.webm"
   ],
+  "banaanoor": [
+    "alerts/banaanoor.webm"
+  ],
   "banaantje": [
     "alerts/banaantje.mp4"
   ],
@@ -113,6 +116,9 @@ const alertsLinks = {
   "buurman": [
     "alerts/buurman.webm"
   ],
+  "buurmandub": [
+    "alerts/buurmandub.webm"
+  ],
   "buurmankart": [
     "alerts/buurmankart.mp4"
   ],
@@ -121,6 +127,9 @@ const alertsLinks = {
   ],
   "chatleeg": [
     "alerts/chatleeg.webm"
+  ],
+  "chocola": [
+    "alerts/chocola.webm"
   ],
   "cj": [
     "alerts/cj.webm"
@@ -188,8 +197,14 @@ const alertsLinks = {
   "feest": [
     "alerts/feest.webm"
   ],
+  "feestdub": [
+    "alerts/feestdub.webm"
+  ],
   "fever": [
     "alerts/fever.webm"
+  ],
+  "fik": [
+    "alerts/fik.webm"
   ],
   "fishspin": [
     "alerts/fishspin.mp4"
@@ -341,6 +356,9 @@ const alertsLinks = {
   "katvis": [
     "alerts/katvis.mp4"
   ],
+  "katvraag": [
+    "alerts/katvraag.webm"
+  ],
   "kauloboszhard": [
     "alerts/kauloboszhard.webm"
   ],
@@ -352,6 +370,9 @@ const alertsLinks = {
   ],
   "kippenrijder": [
     "alerts/kippenrijder.webm"
+  ],
+  "koekdub": [
+    "alerts/koekdub.webm"
   ],
   "koekie": [
     "alerts/koekie.mp4"
@@ -397,6 +418,9 @@ const alertsLinks = {
   ],
   "mariokartworld": [
     "alerts/mariokartworld.mp4"
+  ],
+  "mastermovies": [
+    "alerts/mastermovies.webm"
   ],
   "mes": [
     "alerts/mes.webm"
@@ -524,6 +548,12 @@ const alertsLinks = {
   "rutte": [
     "alerts/rutte.mp4"
   ],
+  "samsondj": [
+    "alerts/samsondj.webm"
+  ],
+  "samsongert": [
+    "alerts/samsongert.webm"
+  ],
   "sega": [
     "alerts/sega.webm"
   ],
@@ -535,6 +565,9 @@ const alertsLinks = {
   ],
   "shrekasmr": [
     "alerts/shrekasmr.mp4"
+  ],
+  "shrekvraag": [
+    "alerts/shrekvraag.webm"
   ],
   "sie": [
     "alerts/sie.mp4"
@@ -605,13 +638,7 @@ const alertsLinks = {
   "tongo": [
     "alerts/tongo.webm"
   ],
-    "zininmaandag": [
-    "alerts/zininmaandag.mp3"
-  ],
-    "wescorengoals": [
-    "alerts/VerderNergensOmMaarWeScorenGoals.mp3"
-  ],
-    "tony": [
+  "tonyalarm": [
     "alerts/tonyalarm.mp3"
   ],
   "trailer": [
@@ -637,6 +664,9 @@ const alertsLinks = {
   ],
   "verdernergensom": [
     "alerts/verdernergensom.mp4"
+  ],
+  "verdernergensommaarwescorengoals": [
+    "alerts/VerderNergensOmMaarWeScorenGoals.mp3"
   ],
   "veryhard": [
     "alerts/veryhard.mp3"
@@ -680,6 +710,9 @@ const alertsLinks = {
   "wc": [
     "alerts/wc.mp4"
   ],
+  "weer67": [
+    "alerts/weer67.mp4"
+  ],
   "welkomdatjekijkt": [
     "alerts/welkomdatjekijkt.mp4"
   ],
@@ -721,6 +754,9 @@ const alertsLinks = {
   ],
   "zeldanl": [
     "alerts/zeldanl.mp4"
+  ],
+  "zininmaandag": [
+    "alerts/zininmaandag.mp3"
   ],
   "zogaat": [
     "alerts/zogaat.webm"
