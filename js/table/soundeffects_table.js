@@ -15,7 +15,7 @@
         "category": [
             "Dagelijkse leven"
         ],
-        "length": 1536,
+        "length": 1512,
         "code": "(alweereenwinnaar)",
         "year": 2024
     },
@@ -25,7 +25,7 @@
         "category": [
             "Meme"
         ],
-        "length": 1992,
+        "length": 1896,
         "code": "(augh)",
         "year": 2024
     },
@@ -76,7 +76,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 2808,
+        "length": 2784,
         "code": "(challenger)",
         "year": 2024
     },
@@ -86,7 +86,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 4310,
+        "length": 4284,
         "code": "(creeper)",
         "year": 2024
     },
@@ -117,7 +117,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 1608,
+        "length": 1584,
         "code": "(criticalhit)",
         "year": 2024
     },
@@ -137,7 +137,7 @@
         "category": [
             "Meme"
         ],
-        "length": 1344,
+        "length": 1320,
         "code": "(damage)",
         "year": 2024
     },
@@ -157,7 +157,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 392,
+        "length": 366,
         "code": "(door)",
         "year": 2024
     },
@@ -177,7 +177,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 1464,
+        "length": 1440,
         "code": "(eat)",
         "year": 2024
     },
@@ -207,7 +207,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 1584,
+        "length": 1560,
         "code": "(failure)",
         "year": 2024
     },
@@ -217,7 +217,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 2160,
+        "length": 2088,
         "code": "(fallguys)",
         "year": 2024
     },
@@ -308,7 +308,7 @@
         "category": [
             "Computer"
         ],
-        "length": 648,
+        "length": 552,
         "code": "(join)",
         "year": 2024
     },
@@ -339,7 +339,7 @@
         "category": [
             "Computer"
         ],
-        "length": 264,
+        "length": 240,
         "code": "(leave)",
         "year": 2024
     },
@@ -371,7 +371,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 360,
+        "length": 336,
         "code": "(oef)",
         "year": 2024
     },
@@ -381,7 +381,7 @@
         "category": [
             "Meme"
         ],
-        "length": 1560,
+        "length": 1368,
         "code": "(opjemuil)",
         "year": 2024
     },
@@ -401,7 +401,7 @@
         "category": [
             "Meme"
         ],
-        "length": 1992,
+        "length": 1968,
         "code": "(pipe)",
         "year": 2024
     },
@@ -442,7 +442,7 @@
         "category": [
             "TV"
         ],
-        "length": 3239,
+        "length": 3030,
         "code": "(shock)",
         "year": 2024
     },
@@ -462,7 +462,7 @@
         "category": [
             "TV"
         ],
-        "length": 6165,
+        "length": 6060,
         "code": "(slimstemens)",
         "year": 2024
     },
@@ -472,7 +472,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 3553,
+        "length": 3448,
         "code": "(sus)",
         "year": 2024
     },
@@ -503,7 +503,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 2064,
+        "length": 2038,
         "code": "(tnt)",
         "year": 2024
     },
@@ -523,7 +523,7 @@
         "category": [
             "TV"
         ],
-        "length": 1698,
+        "length": 1672,
         "code": "(twohours)",
         "year": 2024
     },
@@ -595,7 +595,7 @@
             "Meme",
             "TV"
         ],
-        "length": 2273,
+        "length": 2247,
         "code": "(witch)",
         "year": 2024
     },
@@ -668,12 +668,12 @@
             "Meme",
             "Gaming"
         ],
-        "length": 1440,
+        "length": 1416,
         "code": "(missed)",
         "year": 2024
     },
     {
-        "name": "Oh My God",
+        "name": "Oh My God (Wario)",
         "description": "Wario heeft het helemaal gehad in Mario Party 1 en gooit er een vloekterm uit",
         "category": [
             "Meme",
@@ -711,7 +711,7 @@
             "Meme",
             "TV"
         ],
-        "length": 684,
+        "length": 648,
         "code": "(yup)",
         "year": 2024
     },
@@ -772,7 +772,7 @@
         "category": [
             "Computer"
         ],
-        "length": 3318,
+        "length": 3291,
         "code": "(startup)",
         "year": 2024
     },
@@ -842,7 +842,7 @@
         "category": [
             "Meme"
         ],
-        "length": 1254,
+        "length": 1228,
         "code": "(rizz)",
         "year": 2025
     },
@@ -862,7 +862,7 @@
         "category": [
             "Meme"
         ],
-        "length": 914,
+        "length": 888,
         "code": "(ding)",
         "year": 2025
     },
@@ -882,7 +882,7 @@
         "category": [
             "Computer"
         ],
-        "length": 456,
+        "length": 408,
         "code": "(applepay)",
         "year": 2025
     },
@@ -892,7 +892,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 836,
+        "length": 784,
         "code": "(alert)",
         "year": 2025
     },
@@ -902,7 +902,7 @@
         "category": [
             "Meme"
         ],
-        "length": 2978,
+        "length": 2952,
         "code": "(money)",
         "year": 2025
     },
@@ -953,7 +953,7 @@
             "Meme",
             "TV"
         ],
-        "length": 653,
+        "length": 627,
         "code": "(hellothere)",
         "year": 2025
     },
@@ -963,7 +963,7 @@
         "category": [
             "Computer"
         ],
-        "length": 1306,
+        "length": 1280,
         "code": "(samsung)",
         "year": 2025
     },
@@ -973,7 +973,7 @@
         "category": [
             "Meme"
         ],
-        "length": 1437,
+        "length": 1411,
         "code": "(boing)",
         "year": 2025
     },
@@ -1013,7 +1013,7 @@
         "category": [
             "Computer"
         ],
-        "length": 1358,
+        "length": 1332,
         "code": "(error10)",
         "year": 2025
     },
@@ -1023,7 +1023,7 @@
         "category": [
             "Dagelijkse leven"
         ],
-        "length": 768,
+        "length": 168,
         "code": "(klik)",
         "year": 2025
     },
@@ -1103,7 +1103,7 @@
         "category": [
             "Computer"
         ],
-        "length": 384,
+        "length": 360,
         "code": "(teams)",
         "year": 2025
     },
@@ -1143,7 +1143,7 @@
         "category": [
             "Dagelijkse leven"
         ],
-        "length": 4075,
+        "length": 3892,
         "code": "(doorbell)",
         "year": 2025
     },
@@ -1153,7 +1153,7 @@
         "category": [
             "Dagelijkse leven"
         ],
-        "length": 2273,
+        "length": 2220,
         "code": "(train)",
         "year": 2025
     },
@@ -1183,7 +1183,7 @@
         "category": [
             "Dagelijkse leven"
         ],
-        "length": 2429,
+        "length": 2403,
         "code": "(kraak)",
         "year": 2025
     },
@@ -1193,7 +1193,7 @@
         "category": [
             "Meme"
         ],
-        "length": 784,
+        "length": 758,
         "code": "(true)",
         "year": 2025
     },
@@ -1215,7 +1215,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 758
+        "length": 731
     },
     {
         "name": "Ocarina of Time 'C-up' noot",
@@ -1225,7 +1225,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 993
+        "length": 967
     },
     {
         "name": "Ocarina of Time 'C-down' noot",
@@ -1235,7 +1235,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 888
+        "length": 862
     },
     {
         "name": "Ocarina of Time 'C-left' noot",
@@ -1255,7 +1255,7 @@
         "category": [
             "Gaming"
         ],
-        "length": 810
+        "length": 758
     },
     {
         "name": "Zondag met Lubach jingle",
@@ -1289,7 +1289,7 @@
         "name": "Airhorn",
         "description": "Het airhorn geluidseffect van Discord",
         "category": ["Meme"],
-        "length": 1358,
+        "length": 1332,
         "code": "(airhorn2)",
         "year": 2025
     },
@@ -1297,7 +1297,7 @@
         "name": "Anvil",
         "description": "Een vallend aambeeld geluidseffect",
         "category": ["Meme"],
-        "length": 1056,
+        "length": 1032,
         "code": "(anvil)",
         "year": 2025
     },
@@ -1337,7 +1337,7 @@
         "name": "Disappear",
         "description": "Meme verdwijn geluidseffect",
         "category": ["Meme"],
-        "length": 1176,
+        "length": 1080,
         "code": "(disappear)",
         "year": 2025
     },
@@ -1345,7 +1345,7 @@
         "name": "Duolingo correct",
         "description": "Wanneer je een vraag goed hebt in Duolingo",
         "category": ["Internet"],
-        "length": 528,
+        "length": 504,
         "code": "(duolingo)",
         "year": 2025
     },
@@ -1361,7 +1361,7 @@
         "name": "Goofy schreeuw",
         "description": "Goofy schreeuwt",
         "category": ["Meme"],
-        "length": 2136,
+        "length": 2064,
         "code": "(goofy)",
         "year": 2025
     },
@@ -1369,7 +1369,7 @@
         "name": "Hey, listen!",
         "description": "Navi uit The Legend of Zelda: Ocarina of Time zegt 'Hey, listen!'",
         "category": ["Gaming"],
-        "length": 1296,
+        "length": 1272,
         "code": "(heylisten)",
         "year": 2025
     },
@@ -1401,7 +1401,7 @@
         "name": "Trackmania: PB!",
         "description": "Je hebt een PB in Trackmania!",
         "category": ["Gaming"],
-        "length": 1045,
+        "length": 1019,
         "code": "(pb)",
         "year": 2025
     },
@@ -1417,7 +1417,7 @@
         "name": "Telefoon ring 2",
         "description": "Het geluid van een telefoon die overgaat (tweede versie)",
         "category": ["Dagelijkse leven"],
-        "length": 2664,
+        "length": 2592,
         "code": "(ring)",
         "year": 2025
     },
@@ -1425,7 +1425,7 @@
         "name": "Old School RuneScape death",
         "description": "Oh dear, you have died. - Old School RuneScape",
         "category": ["Gaming"],
-        "length": 3120,
+        "length": 3096,
         "code": "(runescape)",
         "year": 2025
     },
@@ -1433,7 +1433,7 @@
         "name": "Rennen en uitglijden",
         "description": "Iemand rent en glijdt uit",
         "category": ["TV"],
-        "length": 4632,
+        "length": 4584,
         "code": "(runfall)",
         "year": 2025
     },
@@ -1457,7 +1457,7 @@
         "name": "Steam melding",
         "description": "Iemand stuurt een bericht op Steam",
         "category": ["Gaming"],
-        "length": 552,
+        "length": 408,
         "code": "(steam)",
         "year": 2025
     },
@@ -1473,7 +1473,7 @@
         "name": "Extreem!",
         "description": "De extreme jongens",
         "category": ["TV"],
-        "length": 2826,
+        "length": 2586,
         "code": "(extreem)",
         "year": 2025
     },
@@ -1481,7 +1481,7 @@
         "name": "Heftig!",
         "description": "'Heftig' - een smurf",
         "category": ["TV"],
-        "length": 1896,
+        "length": 1920,
         "code": "(heftig)",
         "year": 2025
     },
@@ -1489,7 +1489,7 @@
         "name": "slip",
         "description": "Tekenfilm uitglijd geluidje",
         "category": ["TV"],
-        "length": 1152,
+        "length": 288,
         "code": "(slip)",
         "year": 2025
     },
@@ -1510,10 +1510,10 @@
         "year": 2026
     },
     {
-        "name": "Lingo: foute letter",
+        "name": "Lingo: letter fout",
         "description": "Een letter komt niet voor in het Lingowoord",
         "category": [],
-        "length": 235,
+        "length": 209,
         "code": "(fout)",
         "year": 2026
     },
@@ -1543,7 +1543,7 @@
 
     },
     {
-        "name": "Lingo: positie klopt nog niet",
+        "name": "Lingo: letter oranje",
         "description": "Als een letter voorkomt in het Lingowoord, maar de letter nog niet",
         "category": [],
         "length": 235,
@@ -1572,6 +1572,303 @@
         "category": [],
         "length": 1384,
         "code": "(verloren)",
+        "year": 2026
+    },
+    {
+        "name": "67",
+        "description": "Nog geen beschrijving",
+        "category": [],
+        "length": 1824,
+        "code": "(67)",
+        "year": 2026
+    },
+    {
+        "name": "Frutiger Aero",
+        "description": "Bliep",
+        "category": [],
+        "length": 261,
+        "code": "(aero)",
+        "year": 2026
+    },
+    {
+        "name": "Aankondiging",
+        "description": "Omroepgeluidje",
+        "category": [],
+        "length": 3096,
+        "code": "(announcement)",
+        "year": 2026
+    },
+    {
+        "name": "Boksringbel",
+        "description": "ding",
+        "category": [],
+        "length": 2544,
+        "code": "(bell)",
+        "year": 2026
+    },
+    {
+        "name": "Vogels",
+        "description": "Tsjielp",
+        "category": [],
+        "length": 2377,
+        "code": "(birds)",
+        "year": 2026
+    },
+    {
+        "name": "Star Wars blaster",
+        "description": "piew",
+        "category": [],
+        "length": 836,
+        "code": "(blaster)",
+        "year": 2026
+    },
+    {
+        "name": "Androidmelding",
+        "description": "Melding",
+        "category": [],
+        "length": 888,
+        "code": "(connect)",
+        "year": 2026
+    },
+    {
+        "name": "Vies",
+        "description": "Tekenfilm geluidje",
+        "category": [],
+        "length": 2273,
+        "code": "(disgusting)",
+        "year": 2026
+    },
+    {
+        "name": "DS opstarten",
+        "description": "Wanneer je de DS opstart",
+        "category": [],
+        "length": 1123,
+        "code": "(ds)",
+        "year": 2026
+    },
+    {
+        "name": "Onheilspellend",
+        "description": "Dundundun",
+        "category": [],
+        "length": 3918,
+        "code": "(dundundun)",
+        "year": 2026
+    },
+    {
+        "name": "Adelaar",
+        "description": "Een adelaar vliegt langs",
+        "category": [],
+        "length": 2472,
+        "code": "(eagle)",
+        "year": 2026
+    },
+    {
+        "name": "Faaah",
+        "description": "Faaah",
+        "category": [],
+        "length": 1776,
+        "code": "(faaah)",
+        "year": 2026
+    },
+    {
+        "name": "Pokémon statdrop",
+        "description": "Nog geen beschrijving",
+        "category": [],
+        "length": 1128,
+        "code": "(fall)",
+        "year": 2026
+    },
+    {
+        "name": "Gong",
+        "description": "Gong",
+        "category": [],
+        "length": 2952,
+        "code": "(gong)",
+        "year": 2026
+    },
+    {
+        "name": "Toeter",
+        "description": "TOET",
+        "category": [],
+        "length": 340,
+        "code": "(honk)",
+        "year": 2026
+    },
+    {
+        "name": "Laserpistool",
+        "description": "piew",
+        "category": [],
+        "length": 888,
+        "code": "(laser)",
+        "year": 2026
+    },
+    {
+        "name": "Listen!",
+        "description": "van Navi",
+        "category": [],
+        "length": 575,
+        "code": "(listen)",
+        "year": 2026
+    },
+    {
+        "name": "Romantisch",
+        "description": "Een liefdevol geluid",
+        "category": [],
+        "length": 1344,
+        "code": "(love)",
+        "year": 2026
+    },
+    {
+        "name": "Pokémon levelup",
+        "description": "Level up",
+        "category": [],
+        "length": 888,
+        "code": "(lvlup)",
+        "year": 2026
+    },
+    {
+        "name": "Meanwhile",
+        "description": "Van SpongeBob",
+        "category": [],
+        "length": 940,
+        "code": "(meanwhile)",
+        "year": 2026
+    },
+    {
+        "name": "Windows 11 melding",
+        "description": "melding",
+        "category": [],
+        "length": 993,
+        "code": "(notify)",
+        "year": 2026
+    },
+    {
+        "name": "Donkey Kong: OK!",
+        "description": "OK!",
+        "category": [],
+        "length": 1358,
+        "code": "(ok)",
+        "year": 2026
+    },
+    {
+        "name": "Outlookmail",
+        "description": "Je hebt mail",
+        "category": [],
+        "length": 1306,
+        "code": "(outlook)",
+        "year": 2026
+    },
+    {
+        "name": "Pikachu",
+        "description": "Pikachugeluiden",
+        "category": [],
+        "length": 3056,
+        "code": "(pikachu)",
+        "year": 2026
+    },
+    {
+        "name": "PSP",
+        "description": "PSP opstartgeluidje",
+        "category": [],
+        "length": 2534,
+        "code": "(psp)",
+        "year": 2026
+    },
+    {
+        "name": "Relead",
+        "description": "Geweer wordt herladen",
+        "category": [],
+        "length": 679,
+        "code": "(reload)",
+        "year": 2026
+    },
+    {
+        "name": "Pokémon stat omhoog",
+        "description": "Een stat gaat omhoog",
+        "category": [],
+        "length": 1104,
+        "code": "(rise)",
+        "year": 2026
+    },
+
+    {
+        "name": "Animal Crossing: !",
+        "description": "Verrassing",
+        "category": [],
+        "length": 888,
+        "code": "(surprise)",
+        "year": 2026
+    },
+    {
+        "name": "Tada",
+        "description": "Windows geluidje",
+        "category": [],
+        "length": 1228,
+        "code": "(tada)",
+        "year": 2026
+    },
+    {
+        "name": "Teddybeer",
+        "description": "Teddybeer geluidje",
+        "category": [],
+        "length": 384,
+        "code": "(teddy)",
+        "year": 2026
+    },
+    {
+        "name": "TV-ruis",
+        "description": "ruis",
+        "category": [],
+        "length": 1056,
+        "code": "(tv)",
+        "year": 2026
+    },
+    {
+        "name": "Wasted",
+        "description": "van Grand Theft Auto V",
+        "category": [],
+        "length": 4530,
+        "code": "(wasted)",
+        "year": 2026
+    },
+    {
+        "name": "Samsung fluit",
+        "description": "van een melding",
+        "category": [],
+        "length": 993,
+        "code": "(whistle)",
+        "year": 2026
+    },
+    {
+        "name": "Wii home menu",
+        "description": "Nog geen beschrijving",
+        "category": [],
+        "length": 1152,
+        "code": "(wii)",
+        "year": 2026
+    },
+    {
+        "name": "Wilhelmschreeuw",
+        "description": "AAAAH",
+        "category": [],
+        "length": 1080,
+        "code": "(wilhelm)",
+        "year": 2026
+    },
+    {
+        "name": "Oh my god!",
+        "description": "Oh my god!",
+        "category": [],
+        "length": 1672,
+        "code": "(mygod)",
+        "year": 2026
+    },
+    {
+        "name": "Sinterklaasjournaal",
+        "description": "De intro",
+        "category": [],
+        "length": 1968,
+        "code": "(sinterklaasjournaal)",
         "year": 2026
     }
 ];

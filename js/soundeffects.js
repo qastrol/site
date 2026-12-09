@@ -155,7 +155,7 @@ function itemMatchesFilters(item, searchLower, selectedCats, selectedYears) {
     // Year filtering
     if (Array.isArray(selectedYears) && selectedYears.length > 0) {
         const y = (item.year == null) ? '' : String(item.year).trim();
-        const bucket = (y === '2024' || y === '' || parseInt(y) <= 2024) ? '2024_or_earlier' : '2025';
+        const bucket = y === '2026' ? '2026' : y === '2025' ? '2025' : '2024_or_earlier';
         if (!selectedYears.includes(bucket)) return false;
     }
 

@@ -605,6 +605,15 @@ const alertsLinks = {
   "tongo": [
     "alerts/tongo.webm"
   ],
+    "zininmaandag": [
+    "alerts/zininmaandag.mp3"
+  ],
+    "wescorengoals": [
+    "alerts/VerderNergensOmMaarWeScorenGoals.mp3"
+  ],
+    "tony": [
+    "alerts/tonyalarm.mp3"
+  ],
   "trailer": [
     "alerts/trailer.webm"
   ],
@@ -705,8 +714,7 @@ const alertsLinks = {
     "alerts/wwe.mp4"
   ],
   "xbox": [
-    "alerts/xbox.mp4",
-    "alerts/xbox.webm"
+    "alerts/xbox.mp4"
   ],
   "youtube": [
     "alerts/youtube.mp4"

@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll('.view-toggle .view-btn');
     if (!list || !buttons.length) return;
 
-    const defaultMode = document.body.classList.contains('alerts-page') ? 'list' : 'compact';
+    const defaultMode = 'compact';
     const STORAGE_KEY = `listingViewMode:${list.id}`;
     const observedWidths = new WeakMap();
     let codeFitScheduled = false;
