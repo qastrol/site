@@ -354,21 +354,21 @@ let activeQuestions = [];
   }
 
   function showQuestion() {
-    const q = questions[currentQuestion];
+    const q = activeQuestions[currentQuestion];
 
     document.getElementById("question").textContent = q.text;
 
     document.getElementById("progress").textContent =
       "Stelling " + (currentQuestion + 1) +
-      " van " + questions.length;
+      " van " + activeQuestions.length;
 
-    const progress = ((currentQuestion + 1) / questions.length) * 100;
+    const progress = ((currentQuestion + 1) / activeQuestions.length) * 100;
 
     document.getElementById("bar").style.width = progress + "%";
   }
 
   function answer(choice) {
-    const q = questions[currentQuestion];
+    const q = activeQuestions[currentQuestion];
 
     if (choice !== "skip") {
       answered++;
@@ -393,7 +393,7 @@ let activeQuestions = [];
 
     currentQuestion++;
 
-    if (currentQuestion < questions.length) {
+    if (currentQuestion < activeQuestions.length) {
       showQuestion();
     } else {
       showResult();
