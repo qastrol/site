@@ -195,30 +195,126 @@
 </div>
 
 <script>
-  const questions = [
+const questions = [
     {
-      text: "Ik zou graag een Pirate Shop Token willen in Fortnite",
-      direction: 2
-    },
-    {
-      text: "Ik lees graag het Streamers Dagblad",
+      text: "Een oppermod moet eerst waarschuwen voordat hij iemand een timeout geeft",
       direction: 1
     },
     {
-      text: "Ik speel graag Grand Theft Auto games",
-      direction: 1
-    },
-    {
-      text: "Ik speel graag soulslike games",
+      text: "Een goede mod mag grappen maken over de streamer als de sfeer erom vraagt",
       direction: 2
     },
     {
-      text: "Ik geef graag spreekbeurten",
+      text: "Bij een verhitte discussie in de chat moet de oppermod meteen ingrijpen",
+      direction: 1
+    },
+    {
+      text: "Ik vind het belangrijk dat mods zelf ook regelmatig als gewone kijker meepraten",
       direction: 2
     },
     {
-      text: "In Mario Party games kies ik meestal Mario",
+      text: "Een oppermod moet altijd exact dezelfde regels hanteren voor subs als voor andere kijkers",
       direction: 1
+    },
+    {
+      text: "Een beetje backseating tijdens een lastig spel moet kunnen als de chat erom vraagt",
+      direction: 2
+    },
+    {
+      text: "Nieuwe kijkers moeten direct een welkomstbericht of uitleg krijgen van de moderatie",
+      direction: 1
+    },
+    {
+      text: "Mods mogen best af en toe een poll starten die nergens op slaat",
+      direction: 2
+    },
+    {
+      text: "Een oppermod moet bereikbaar zijn voor vragen over bans",
+      direction: 1
+    },
+    {
+      text: "Een oppermod moet elke livestream aanwezig zijn",
+      direction: 2
+    },
+    {
+      text: "Spammers moeten zonder pardon meteen permanent geband worden",
+      direction: 1
+    },
+    {
+      text: "Een goede mod moet vooral rustig en zakelijk blijven in de chat",
+      direction: 1
+    },
+    {
+      text: "Een oppermod moet duidelijk uitleggen waarom een bericht is verwijderd",
+      direction: 1
+    },
+    {
+      text: "Een beetje chaos in de chat tijdens een pauze is juist gezellig",
+      direction: 2
+    },
+    {
+      text: "Ik vind het leuk als mods af en toe een shoutout geven aan trouwe kijkers",
+      direction: 2
+    },
+    {
+      text: "Berichten in hoofdletters moeten strak worden tegengehouden door het filter",
+      direction: 1
+    },
+    {
+      text: "Een oppermod mag tegen de streamer ingaan als dat nodig is",
+      direction: 2
+    },
+    {
+      text: "Links naar andere websites zouden alleen in de chat geplaatst mogen worden met toestemming van mods",
+      direction: 1
+    },
+    {
+      text: "Bij technische problemen moet de oppermod meteen een korte update in de chat zetten",
+      direction: 1
+    },
+    {
+      text: "Mods mogen best af en toe een winactie organiseren voor de kijkers",
+      direction: 2
+    },
+    {
+      text: "Een oppermod moet strikt neutraal blijven bij ruzies tussen kijkers",
+      direction: 1
+    },
+    {
+      text: "De oppermod moet regelmatig controleren of de chatregels nog kloppen",
+      direction: 1
+    },
+    {
+      text: "Wanneer er mogelijk een PB kan worden gehaald bij een Super Mario 64-speedrun, moet de oppermod tijdelijk strenger zijn op afleidende chatberichten of redeems",
+      direction: 1
+    },
+    {
+      text: "De oppermod moet aan iedere chatter Pirate Shop Tokens uitdelen",
+      direction: 2
+    },
+    {
+      text: "De oppermod moet zo nu en dan meespelen met potjes Fortnite",
+      direction: 2
+    },
+    {
+      text: "De oppermod vindt Mario de beste Mario-broer",
+      direction: 1
+    },
+    {
+      text: "De oppermod moet ook actief zijn binnen de Discord-server",
+      direction: 2
+    },
+        {
+      text: "De oppermod moet vaste chatcommando's up-to-date houden",
+      direction: 2
+    },
+        {
+      text: "Bij een raid moet de oppermod niet meteen gaan timeouten of bannen",
+      direction: 2
+    },
+        {
+      text: "De oppermod moet alert zijn op spam-bots in de chat",
+      direction: 2
     },
   ];
 
@@ -227,7 +323,19 @@
   let score2 = 0;
   let answered = 0;
 
+let activeQuestions = [];
+
+  function shuffleArray(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   function startQuiz() {
+    activeQuestions = shuffleArray(questions);
     currentQuestion = 0;
     score1 = 0;
     score2 = 0;
